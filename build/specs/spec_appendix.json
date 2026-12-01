@@ -1,0 +1,329 @@
+{
+  "title": "HARVESTLINK EDITABLE REQUIREMENTS AND TRACEABILITY APPENDIX",
+  "meta": [
+    "Course: SWE2102 Requirements Engineering",
+    "Registration: 2024/BSE/001",
+    "Examination Number: EXAM/2024/001",
+    "Submission Date: 01 December 2024",
+    "Group: Individual"
+  ],
+  "blocks": [
+    {
+      "type": "h1",
+      "text": "APPENDIX A: BASELINE FUNCTIONAL AND NON-FUNCTIONAL REQUIREMENTS"
+    },
+    {
+      "type": "h2",
+      "text": "A.1 Functional Requirements (FR-01 to FR-10)"
+    },
+    {
+      "type": "table",
+      "header": [
+        "ID",
+        "Topic Area",
+        "Requirement",
+        "Priority",
+        "Source Rationale",
+        "Verification Approach"
+      ],
+      "rows": [
+        [
+          "FR-01",
+          "Quantity & Unit Consistency",
+          "The system shall allow a farmer to create a produce listing containing produce type estimated quantity a unit chosen from a configurable list of standardized units asking price general location and expected harvest date",
+          "Must",
+          "Case text Farmers list those six fields buyers complain of inconsistent units",
+          "Test Submit a listing with an unstandardized unit rejected and with a standardized unit from the list saved"
+        ],
+        [
+          "FR-02",
+          "Quantity Consistency",
+          "The system shall allow a farmer to edit the available quantity on an active listing at any time, display the listing's current available quantity and last-modified timestamp and flag listings unchanged past a configurable staleness threshold ([TBD: default threshold pending sponsor/farmer validation]). If a farmer attempts to reduce available quantity below the sum of open purchase requests, the system shall block the edit and prompt the farmer to maintain the quantity or reject excess requests first.",
+          "Must",
+          "Case text Buyers complain of outdated quantities while farmers negotiate with several buyers",
+          "Test: Update a listing's quantity as a farmer and verify the updated quantity and timestamp appear in buyer search results. Attempt to reduce quantity below the sum of pending offers and verify the system blocks the edit and prompts to maintain quantity or reject excess offers."
+        ],
+        [
+          "FR-03",
+          "Negotiation",
+          "The system shall allow a buyer to search active listings and submit a purchase request specifying desired quantity proposed price and collection date",
+          "Must",
+          "Case text Buyers search listings and send purchase requests specifying quantity proposed price and collection date",
+          "Test Search active listings submit a request with all three parameters and verify it appears in the farmer's incoming requests"
+        ],
+        [
+          "FR-04",
+          "Negotiation",
+          "The system shall allow a farmer to accept reject or propose a counter offer modifying quantity price or collection date on a purchase request and allow the buyer to accept reject or counter a farmer's counter offer",
+          "Must",
+          "Case text A farmer may accept reject or propose a different offer",
+          "Test Execute accept reject and counter offer sequences and verify each offer transitions to the expected state"
+        ],
+        [
+          "FR-05",
+          "Negotiation Concurrent Offers",
+          "The system shall allow a farmer to maintain multiple open purchase requests simultaneously on the same produce listing without blocking incoming requests unless the farmer marks the listing unavailable [TBD auto-close rule]",
+          "Should",
+          "Case text Farmers may list the same produce while negotiating with several buyers",
+          "Test Submit two purchase requests from two distinct buyers for the same listing and verify both remain open for farmer action"
+        ],
+        [
+          "FR-06",
+          "Confirmation of Agreed Terms",
+          "The system shall mark a transaction as Agreed only after both the buyer and the farmer explicitly confirm the identical final terms quantity unit price and collection date and shall prevent either party from altering confirmed terms unilaterally",
+          "Must",
+          "Case text Buyer and farmer must both confirm the final terms before a transaction is marked agreed and sellers changing agreed terms",
+          "Test Confirm terms as buyer only status stays Pending Confirmation confirm as farmer status becomes Agreed attempt to edit terms as farmer rejected"
+        ],
+        [
+          "FR-07",
+          "Privacy & Consent",
+          "The system shall enforce a configurable visibility and consent rule controlling when a farmer's telephone number and precise farm location are disclosed to buyers blocking public disclosure until a valid consent arrangement is configured and recorded [TBD immediate vs post-confirmation disclosure pending sponsor farmer agreement]",
+          "Must",
+          "Case text Farmers fear revealing precise location phone to strangers sponsor proposed immediate visibility No farmer consent arrangement has been agreed",
+          "Test and Inspection Verify contact location fields are governed by a configurable consent flag and cannot be exposed without a recorded farmer consent state"
+        ],
+        [
+          "FR-08",
+          "Shared Phone Use",
+          "The system shall provide an explicit session termination user switch function that clears the active user context on the device so a subsequent user on the same phone cannot access the prior user's listings offers or contact details without authenticating",
+          "Must",
+          "Case text Some users share phones and low-onboarding effort",
+          "Test Log in as User A trigger session termination and verify User B on the same device cannot view User A's account data without separate login"
+        ],
+        [
+          "FR-09",
+          "Administration Disputes",
+          "The system shall allow an administrator to flag a listing as disputed restrict buyer requests on disputed listings while under review [TBD hide vs warn] and record a resolution status",
+          "Must",
+          "Case text An administrator needs to manage disputed listings",
+          "Test Flag a listing as disputed via an admin account and verify its status updates and buyer request restrictions apply"
+        ],
+        [
+          "FR-10",
+          "Administration Suspensions Records",
+          "The system shall allow an administrator to suspend an abusive user account revoking access to create listings or send respond to offers and shall store a persistent non editable record of every dispute and suspension decision decision type target ID administrator ID reason and timestamp",
+          "Must",
+          "Case text and suspend abusive accounts but must retain a record of decisions",
+          "Test and Inspection Suspend a user account verify blocked actions and confirm the stored decision record contains all required fields and rejects edit delete attempts"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "A.2 Non-Functional Requirements (NFR-01 to NFR-05)"
+    },
+    {
+      "type": "table",
+      "header": [
+        "ID",
+        "Quality Attribute Area",
+        "Requirement",
+        "Priority",
+        "Source Rationale",
+        "Verification Approach"
+      ],
+      "rows": [
+        [
+          "NFR-01",
+          "Usability Low Onboarding Effort",
+          "First time farmers and buyers shall be able to complete account setup and create a listing or submit a purchase request in 4 steps or fewer and within 5 minutes [TBD target threshold] without assisted training",
+          "Must",
+          "Case text The sponsor requires a pilot in eight-weeks and wants low-onboarding effort",
+          "Usability Test Time a sample of pilot farmers and buyers completing registration and first task without assistance count interaction steps"
+        ],
+        [
+          "NFR-02",
+          "Reliability Intermittent Connectivity",
+          "If network connectivity is lost during form submission listing creation offer or confirmation the client shall retain entered field values locally and ensure retrying the request results in 0 lost inputs and 0 duplicate records",
+          "Must",
+          "Case text Some users experience intermittent connectivity",
+          "Test Disconnect network mid submission reconnect retry submission and verify input preservation and single record creation"
+        ],
+        [
+          "NFR-03",
+          "Security Privacy Shared Phone Session Isolation",
+          "Any authenticated user session shall automatically expire after 5 minutes [TBD timeout threshold] of inactivity clearing cached screen data on the device so a subsequent user sharing the phone cannot view prior session information",
+          "Must",
+          "Case text Some users share phones and farmer privacy concerns",
+          "Test Leave an authenticated session idle past the configured timeout on a shared test device and verify automatic logout and absence of cached personal data"
+        ],
+        [
+          "NFR-04",
+          "Auditability Retention Admin Decisions",
+          "100 percent of administrative dispute and account suspension decisions shall be persisted upon execution and retained intact with 0 percent data loss or modification throughout the entire 8 week pilot and required audit window [TBD]",
+          "Must",
+          "Case text An administrator must retain a record of decisions and pilot in eight-weeks",
+          "Test and Log Audit Perform a batch of admin decisions attempt modification deletion and verify 100 percent retention and integrity across pilot duration"
+        ],
+        [
+          "NFR-05",
+          "Boundary Compliance No Payment Transport Verification",
+          "0 percent of screens notifications or exported transaction records shall display payment confirmation or transport verification statuses and 100 percent of Agreed transactions shall display an explicit notice that payment and transport occur outside HarvestLink",
+          "Must",
+          "Case text Payment and transport are arranged outside the pilot the platform must not claim to verify either",
+          "Inspection Review all UI templates messages and data models for Agreed transactions to verify the notice appears and no verification claims exist"
+        ]
+      ]
+    },
+    {
+      "type": "h1",
+      "text": "APPENDIX B: REQUIREMENTS TRACEABILITY MATRIX (8 SELECTED REQUIREMENTS)"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Case Need",
+        "Requirement ID",
+        "User Story Process Step",
+        "Acceptance Test",
+        "Expected Result"
+      ],
+      "rows": [
+        [
+          "Farmers list produce for buyers to find",
+          "FR-01",
+          "US-01 Create listing",
+          "Submit complete listing verify search visibility",
+          "Listing appears in search with all fields"
+        ],
+        [
+          "Buyers request purchase with terms",
+          "FR-03",
+          "US-02 Send purchase request",
+          "Buyer sends request farmer receives notification",
+          "Request linked to listing farmer notified"
+        ],
+        [
+          "Negotiation accept reject counter offer",
+          "FR-04",
+          "US-02 Counter offer flow",
+          "Farmer counters buyer accepts both confirm",
+          "Transaction state AGREED"
+        ],
+        [
+          "Mutual confirmation before agreed",
+          "FR-06",
+          "US-02 Dual confirmation",
+          "Both confirm same terms verify state",
+          "State AGREED only after both confirm"
+        ],
+        [
+          "Inconsistent units confuse buyers",
+          "FR-01",
+          "US-01 Standard unit selection",
+          "Submit listing with approved standardized unit vs. unstandardized free-text unit",
+          "Standardized unit saved; free-text unit rejected"
+        ],
+        [
+          "Outdated quantities mislead buyers",
+          "FR-02",
+          "US-01 Quantity update",
+          "Update quantity below pending offer sum; view listing unchanged past [TBD] threshold",
+          "Edit blocked when below pending offers; stale indicator shown past threshold"
+        ],
+        [
+          "Farmer privacy location phone",
+          "FR-07",
+          "US-03 Consent disclosure",
+          "Buyer views without consent then with consent",
+          "Hidden without consent shown with consent"
+        ],
+        [
+          "Admin dispute management audit trail",
+          "FR-10",
+          "US-04 Admin actions",
+          "Admin suspends account review audit trail",
+          "Immutable log with timestamp rationale"
+        ]
+      ]
+    },
+    {
+      "type": "h1",
+      "text": "APPENDIX C: CHANGE REQUEST CR-01 DEFERRED REQUIREMENTS AND TESTS"
+    },
+    {
+      "type": "h2",
+      "text": "C.1 Proposed / Deferred Requirements (CR-01)"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Requirement ID",
+        "Status",
+        "Description"
+      ],
+      "rows": [
+        [
+          "FR-AGT-01",
+          "New Deferred (Phase 2)",
+          "The system shall allow an agent to create and manage produce listings on behalf of one or more farmers"
+        ],
+        [
+          "FR-AGT-02",
+          "New Deferred (Phase 2)",
+          "The system shall allow an agent to negotiate purchase requests on behalf of a farmer and receive buyer communications"
+        ],
+        [
+          "FR-AGT-03",
+          "New Deferred (Phase 2)",
+          "The system shall record agent authority scope farmer consent and revocation with immutable audit trail"
+        ],
+        [
+          "FR-AGT-04",
+          "New Deferred (Phase 2)",
+          "The system shall support farmer delegation revocation of agent authority with immediate effect"
+        ],
+        [
+          "NFR-06",
+          "New Deferred (Phase 2)",
+          "The system shall enforce agent session isolation from farmer and buyer sessions on shared devices"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "C.2 Affected Tests (CR-01)"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Test ID",
+        "Original Requirement",
+        "Change Impact"
+      ],
+      "rows": [
+        [
+          "TC-AGT-01",
+          "FR-AGT-01",
+          "Deferred (Phase 2) test agent creates listing verify farmer ownership link"
+        ],
+        [
+          "TC-AGT-02",
+          "FR-AGT-02",
+          "Deferred (Phase 2) test agent negotiates verify buyer communication routing"
+        ],
+        [
+          "TC-AGT-03",
+          "FR-AGT-03",
+          "Deferred (Phase 2) test authority consent recording"
+        ],
+        [
+          "TC-AGT-04",
+          "FR-AGT-04",
+          "Deferred (Phase 2) test revocation immediate effect"
+        ],
+        [
+          "TC-NFR-03",
+          "NFR-06",
+          "Deferred (Phase 2) test agent session isolation on shared device"
+        ],
+        [
+          "TC-PRIV-02",
+          "FR-07",
+          "Deferred (Phase 2) test agent operates within farmer consent boundaries"
+        ]
+      ]
+    }
+  ]
+}

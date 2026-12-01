@@ -38,7 +38,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Pt, RGBColor
+from docx.shared import Inches, Pt, RGBColor
 
 FONT_NAME = "Times New Roman"
 FONT_SIZE = Pt(12)
@@ -278,6 +278,13 @@ def add_table(doc, header, rows):
     return table
 
 
+def add_image(doc, path, width_inches=6.0):
+    p = doc.add_paragraph()
+    style_paragraph(p, space_before=4, space_after=8, align=WD_ALIGN_PARAGRAPH.CENTER)
+    p.add_run().add_picture(path, width=Inches(width_inches))
+    return p
+
+
 def build(spec, out_path):
     doc = Document()
 
@@ -321,6 +328,8 @@ def build(spec, out_path):
             add_list(doc, block["items"], numbered=True)
         elif kind == "table":
             add_table(doc, block["header"], block["rows"])
+        elif kind == "image":
+            add_image(doc, block["path"], width_inches=block.get("width_inches", 6.0))
         elif kind == "pagebreak":
             doc.add_page_break()
         else:

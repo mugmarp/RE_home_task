@@ -18,15 +18,11 @@
     },
     {
       "type": "para",
-      "text": "In western Uganda, produce buyers cannot rely on listings or agreements due to outdated quantities, inconsistent measurement units and sellers who are the farmers changing agreed terms while smallholder farmers fear exposing their precise location and telephone number to strangers."
+      "text": "In western Uganda, produce buyers cannot rely on listings or agreements due to outdated quantities, inconsistent measurement units and sellers changing agreed terms. Smallholder farmers fear exposing their precise location and telephone number to strangers."
     },
     {
       "type": "h2",
       "text": "A.2 System Boundary"
-    },
-    {
-      "type": "para",
-      "text": "The HarvestLink platform boundary separates internal capabilities from external entities. Data and control flows cross the boundary as follows."
     },
     {
       "type": "table",
@@ -99,7 +95,7 @@
           "Multi language support beyond pilot regions"
         ],
         [
-          "Shared phone session management with PIN-based role switching",
+          "Shared-phone session termination and user-switching support (authentication method [TBD] pending field validation)",
           "Automated dispute resolution"
         ],
         [
@@ -152,10 +148,6 @@
       "text": "A.5 Elicitation Plan"
     },
     {
-      "type": "para",
-      "text": "Two complementary techniques are proposed for the eight-week pilot timeline."
-    },
-    {
       "type": "h3",
       "text": "Technique 1 Structured Interviews with Sponsor and Administrator"
     },
@@ -163,7 +155,7 @@
       "type": "bullets",
       "items": [
         "Purpose: Clarify eight-week pilot priorities negotiate a consent-based alternative to the sponsor visibility rule and define exact criteria and audit fields for disputes and suspensions",
-        "Target: Sponsor and Administrator five to eight participants each"
+        "Target: Project Sponsor(s) and Pilot Administrator(s)"
       ]
     },
     {
@@ -173,17 +165,13 @@
     {
       "type": "bullets",
       "items": [
-        "Purpose: Observe how shared phones intermittent connectivity and local measurement units work in real trading environments without relying on idealized interview answers",
+        "Purpose: Observe how shared phones, intermittent connectivity and local measurement units work in real trading environments",
         "Target: Smallholder Farmers and Buyers in western Uganda"
       ]
     },
     {
       "type": "h2",
       "text": "A.6 Six Focused Questions on Unresolved Issues"
-    },
-    {
-      "type": "para",
-      "text": "Six focused questions addressing unresolved issues are posed to the relevant stakeholders."
     },
     {
       "type": "para",
@@ -254,7 +242,7 @@
         [
           "Farmers will accept a consent-based disclosure model for location and phone",
           "Assumption",
-          "Requires validation Q1 Q5"
+          "Requires validation (Q1)"
         ],
         [
           "Eight weeks is sufficient for pilot delivery with core features",
@@ -264,27 +252,23 @@
         [
           "Shared phone PIN-based session switching is usable by target farmers",
           "Assumption",
-          "Requires validation Q3"
+          "Requires validation (Q2)"
         ],
         [
           "Exact farm GPS coordinates are required for buyer trust",
           "Gap",
-          "Sponsor rule proposes this but farmers oppose unresolved Q1"
+          "Sponsor rule proposes this, but farmers oppose; unresolved (Q1)"
         ],
         [
           "Admin can reliably distinguish abusive accounts from disputed listings",
           "Gap",
-          "Requires policy definition Q4"
+          "Requires policy definition (Q6)"
         ]
       ]
     },
     {
       "type": "h1",
       "text": "TASK B: SRS EXTRACT FUNCTIONAL AND NON FUNCTIONAL REQUIREMENTS"
-    },
-    {
-      "type": "para",
-      "text": "Because the sponsor's visibility rule is only a draft proposal with no agreed farmer consent arrangement, and rules on multi buyer inventory deduction, offer expiration, and delivery channel remain unapproved, requirements below use configurable policy rules [TBD] rather than treating unapproved assumptions as fixed policy."
     },
     {
       "type": "h2",
@@ -312,10 +296,10 @@
         [
           "FR-02",
           "Quantity Consistency",
-          "The system shall allow a farmer to edit the available quantity on an active listing at any time and shall display the listing's current available quantity and last modified time to buyers. If the new quantity is less than the sum of pending offer quantities, the system shall prevent the edit and prompt the farmer to either maintain the current quantity or reject the exceeding offers first.",
+          "The system shall allow a farmer to edit the available quantity on an active listing at any time, display the listing's current available quantity and last-modified timestamp and flag listings unchanged past a configurable staleness threshold ([TBD: default threshold pending sponsor/farmer validation]). If a farmer attempts to reduce available quantity below the sum of open purchase requests, the system shall block the edit and prompt the farmer to maintain the quantity or reject excess requests first.",
           "Must",
           "Case text Buyers complain of outdated quantities while farmers negotiate with several buyers",
-          "Test Update a listing's quantity as a farmer and verify the updated quantity and timestamp immediately appear in buyer search results. Test Attempt to reduce quantity below sum of pending offers and verify system blocks edit with appropriate message."
+          "Test: Update a listing's quantity as a farmer and verify the updated quantity and timestamp appear in buyer search results. Attempt to reduce quantity below the sum of pending offers and verify the system blocks the edit and prompts to maintain quantity or reject excess offers."
         ],
         [
           "FR-03",
@@ -386,10 +370,6 @@
     {
       "type": "h2",
       "text": "B.2 Non Functional Requirements"
-    },
-    {
-      "type": "para",
-      "text": "Target metrics marked [TBD baseline to confirm with sponsor] are explicitly stated as measurable acceptance thresholds rather than pretending the brief provided exact numbers."
     },
     {
       "type": "table",
@@ -467,7 +447,7 @@
     {
       "type": "bullets",
       "items": [
-        "AC1: Given a farmer creates a listing, when they enter produce type, estimated quantity, asking price, location, expected harvest date, and select a unit from the standard unit list (e.g., kg, sack, bunch), then the listing is saved and visible to buyers",
+        "AC1: Given a farmer creates a listing, when they enter produce type, estimated quantity, asking price, location, expected harvest date and select a unit from the standard unit list (e.g., kg, sack, bunch), then the listing is saved and visible to buyers",
         "AC2: Given a farmer enters a non-standard free-text unit, when they submit the listing, then the system rejects it and asks them to pick from the standard unit list",
         "AC3: Given a farmer has an active listing, when they edit the available quantity, then buyers immediately see the updated quantity"
       ]
@@ -480,15 +460,15 @@
           "bold": true
         },
         {
-          "text": "As a produce buyer, I want to send a purchase request, negotiate any counter-offer, and have final terms locked once both sides confirm, so that the seller cannot change the price or quantity after we agree"
+          "text": "As a produce buyer, I want to send a purchase request, negotiate any counter-offer and have final terms locked once both sides confirm, so that the seller cannot change the price or quantity after we agree"
         }
       ]
     },
     {
       "type": "bullets",
       "items": [
-        "AC1: Given an active listing, when a buyer submits a purchase request with quantity, proposed price, and collection date, then the request is sent to the farmer with status Pending",
-        "AC2: Given a farmer proposes a counter-offer (new quantity, price, or collection date), when the buyer reviews it, then the buyer can accept, reject, or send a counter-offer",
+        "AC1: Given an active listing, when a buyer submits a purchase request with quantity, proposed price and collection date, then the request is sent to the farmer with status Pending",
+        "AC2: Given a farmer proposes a counter-offer (new quantity, price, or collection date), when the buyer reviews it, then the buyer can accept, reject or send a counter-offer",
         "AC3: Given both the buyer and farmer have confirmed the exact same final terms, when the transaction status changes to Agreed, then neither party can edit those terms, and a notice states that payment and transport happen outside HarvestLink"
       ]
     },
@@ -520,7 +500,7 @@
           "bold": true
         },
         {
-          "text": "As an administrator, I want to flag disputed listings, suspend abusive accounts, and keep a permanent record of my decisions, so that marketplace misuse is controlled accountably during the pilot"
+          "text": "As an administrator, I want to flag disputed listings, suspend abusive accounts and keep a permanent record of my decisions, so that marketplace misuse is controlled accountably during the pilot"
         }
       ]
     },
@@ -528,8 +508,8 @@
       "type": "bullets",
       "items": [
         "AC1: Given a listing is disputed, when an administrator marks it as Disputed, then new buyer requests on that listing are blocked while under review",
-        "AC2: Given an account is reported for abuse, when an administrator suspends the account, then that user can no longer log in, post listings, or send/respond to offers",
-        "AC3: Given an administrator flags a listing or suspends an account, when the action is saved, then an uneditable decision record (decision type, target ID, admin ID, reason, and timestamp) is stored"
+        "AC2: Given an account is reported for abuse, when an administrator suspends the account, then that user can no longer log in, post listings or send/respond to offers",
+        "AC3: Given an administrator flags a listing or suspends an account, when the action is saved, then an uneditable decision record (decision type, target ID, admin ID, reason and timestamp) is stored"
       ]
     },
     {
@@ -537,20 +517,13 @@
       "text": "C.2 Activity Diagram for Offer Negotiation"
     },
     {
-      "type": "para",
-      "text": "The following activity diagram describes the offer negotiation flow including counter offer and rejected or expired offer paths. It is consistent with FR-03 FR-04 FR-06."
+      "type": "image",
+      "path": "/home/mark/Documents/MUST/requirements/IK/n/RE_home_task/activtyD.jpeg",
+      "width_inches": 6.2
     },
     {
       "type": "para",
-      "text": "Activity Diagram PlantUML Source:"
-    },
-    {
-      "type": "para",
-      "text": "@startuml\n|Buyer|\nstart\n:Search listings;\n:View listing details;\n:Send purchase request qty price date;\n|Farmer|\n:Receive request notification;\nif (Accept?) then (yes)\n  :Confirm terms;\n  |Buyer|\n  if (Confirm same terms?) then (yes)\n    :Transaction marked AGREED;\n    stop\n  else (no)\n    :Terms mismatch notify farmer;\n    |Farmer|\n    goto Counter offer decision\n  endif\nelse (no)\n  if (Counter offer?) then (yes)\n    :Send counter offer revised price qty;\n    |Buyer|\n    if (Accept counter?) then (yes)\n      :Confirm terms;\n      |Farmer|\n      if (Confirm same terms?) then (yes)\n        :Transaction marked AGREED;\n        stop\n      else (no)\n        :Terms mismatch notify buyer;\n        |Buyer|\n        goto Counter offer decision\n      endif\n    else (no)\n      :Reject counter offer;\n      :Transaction marked REJECTED;\n      stop\n    endif\n  else (no)\n    :Reject request;\n    :Transaction marked REJECTED;\n    stop\n  endif\nendif\n|System|\nif (Request expires no response?) then (yes)\n  :Mark transaction EXPIRED;\n  :Notify both parties;\n  stop\nendif\n@enduml"
-    },
-    {
-      "type": "para",
-      "text": "Diagram renders as a swimlane flow with Buyer, Farmer, and System lanes showing the decision points for accept, counter-offer, and reject. All paths align with the functional requirements for negotiation and mutual confirmation. No expiry/timeout rule is included as it was not specified in the SRS."
+      "text": "The diagram models offer negotiation across Buyer, Farmer, and System swimlanes: purchase request submission (Status = Pending), counter-offer rounds ([TBD cap per DR-01]), rejection, mutual confirmation (Status = AGREED), term lock-in and consent-gated contact disclosure (FR-03-FR-07). No expiry branch is included as none is specified in the SRS."
     },
     {
       "type": "h1",
@@ -701,15 +674,11 @@
     },
     {
       "type": "para",
-      "text": "Two key trade-offs were identified:"
+      "text": "1. Buyer trust (immediate contact) vs Farmer privacy and safety. Decision: Prioritize farmer privacy with granular consent. Justification: Farmers are the supply side; without them the platform fails. Buyer trust builds through verified transactions, not raw contact data. The consent model enables progressive trust building."
     },
     {
       "type": "para",
-      "text": "1. Buyer trust (immediate contact) vs Farmer privacy and safety. Decision: Prioritize farmer privacy with granular consent. Justification: Farmers are the supply side; without them the platform fails. Buyer trust builds through verified transactions, not raw contact data. Consent model enables progressive trust building."
-    },
-    {
-      "type": "para",
-      "text": "2. Sponsor timeline (eight-weeks) vs Consent workflow complexity. Decision: Implement core consent model; defer advanced delegation. Justification: Core consent grant, revoke, and audit is achievable in eight-weeks. Agent delegation adds significant complexity and is addressed in Task F as partial accept."
+      "text": "2. Sponsor timeline (eight weeks) vs Consent workflow complexity. Decision: Implement core consent model; defer advanced delegation. Justification: Core consent grant, revoke and audit logging is achievable in eight weeks. Multi-party agent delegation adds significant complexity beyond the initial pilot baseline."
     },
     {
       "type": "h1",
@@ -761,15 +730,15 @@
           "Inconsistent units confuse buyers",
           "FR-01",
           "US-01 Standard unit selection",
-          "List in kg display normalized to kg and original unit",
-          "Both values shown consistent"
+          "Submit listing with approved standardized unit vs. unstandardized free-text unit",
+          "Standardized unit saved; free-text unit rejected"
         ],
         [
           "Outdated quantities mislead buyers",
           "FR-02",
           "US-01 Quantity update",
-          "Listing older than threshold flagged",
-          "Stale indicator shown to buyers"
+          "Update quantity below pending offer sum; view listing unchanged past [TBD] threshold",
+          "Edit blocked when below pending offers; stale indicator shown past threshold"
         ],
         [
           "Farmer privacy location phone",
@@ -792,16 +761,12 @@
       "text": "E.2 Desk Review Defects and Unresolved Issues"
     },
     {
-      "type": "para",
-      "text": "Desk review identified four defects and unresolved issues:"
-    },
-    {
       "type": "bullets",
       "items": [
-        "DR-01: FR-04 - No limit on counter-offer rounds could lead to infinite negotiation. Correction: Add maximum 3 counter-offer rounds per request. Validation: Is 3 rounds acceptable to sponsor?",
+        "DR-01: FR-04 - No limit on counter-offer rounds could lead to infinite negotiation. Proposed Option: Cap counter-offers (e.g., 3 rounds per request) pending sponsor validation.",
         "DR-02: FR-07 - Consent model does not address how consent state persists across shared phone sessions. Validation Question: How should consent scope survive session termination and user switching on shared devices?",
-        "DR-03: FR-02 - Stale threshold value not defined (configurable but no default). Correction: Default threshold 7 days configurable by admin. Validation: Is 7 days appropriate for produce types?",
-        "DR-04: NFR-02 - 5-minute negotiation cycle on 3G may be unrealistic for multi-round counter-offers. Validation Question: Should the 5-minute target apply per interaction or end-to-end? Is 3G baseline still valid?"
+        "DR-03: FR-02 - Staleness threshold is configurable without an approved pilot default. Proposed Option: Recommend 7-day default pending sponsor/farmer validation (Q4/Q5).",
+        "DR-04: NFR-01 - Completing registration and first listing/request within 5 minutes and <= 4 steps may be tight for first-time shared-phone users under intermittent connectivity. Validation Question: Should the 5-minute threshold exclude network wait/retry delays?"
       ]
     },
     {
@@ -814,7 +779,7 @@
     },
     {
       "type": "para",
-      "text": "The baseline requirements set consists of FR-01 through FR-10 and NFR-01 through NFR-05 as defined in Task B. User stories US-01 through US-04 and the negotiation activity diagram in Task C. The consent workflow and roles matrix in Task D. The traceability matrix and desk review in Task E."
+      "text": "The v1.0 baseline comprises FR-01 through FR-10 and NFR-01 through NFR-05 (Task B), US-01 through US-04 and the negotiation activity diagram (Task C), the consent workflow and roles matrix (Task D) and the traceability matrix and desk review (Task E)."
     },
     {
       "type": "h2",
@@ -822,7 +787,7 @@
     },
     {
       "type": "para",
-      "text": "Sponsor requests a sales agent role. Agents would create and manage listings for several farmers negotiate on their behalf and receive all buyer communications. Some farmers do not have their own phones. Sponsor wants this within the original eight-weeks. No agreed method for recording agent authority farmer consent or revocation. Payment remains outside the pilot."
+      "text": "The sponsor requests a sales agent role. Agents would create and manage listings for several farmers, negotiate on their behalf and receive all buyer communications. Some farmers do not have their own phones. The sponsor wants this within the original eight weeks. No agreed method exists for recording agent authority, farmer consent, or revocation. Payment remains outside the pilot."
     },
     {
       "type": "h2",
@@ -875,11 +840,11 @@
     },
     {
       "type": "h2",
-      "text": "F.4 Decision Partial Accept"
+      "text": "F.4 Decision Defer to Post-Pilot"
     },
     {
       "type": "para",
-      "text": "Decision: Partial Accept. Core agent listing management and negotiation on behalf of farmers is accepted for the pilot. Authority recording farmer consent and revocation mechanisms are deferred to post-pilot with a documented Gap. The sponsor is informed that the eight-week timeline is at risk for the deferred items."
+      "text": "Decision: Defer to Post-Pilot (Phase 2). Allowing agents to list produce and receive buyer communications (FR-AGT-01, FR-AGT-02) without verified farmer delegation, consent recording and revocation (FR-AGT-03, FR-AGT-04) would expose farmers' personal data and trade negotiations without lawful consent under the Uganda Data Protection and Privacy Act (2019) and create unresolvable disputes during the 8-week pilot. All four agent requirements (FR-AGT-01 to FR-AGT-04) and NFR-06 are logged in the baseline backlog for post-pilot implementation once a formal delegation and consent workflow is agreed."
     },
     {
       "type": "h2",
@@ -895,27 +860,27 @@
       "rows": [
         [
           "FR-AGT-01",
-          "New Accepted",
+          "New Deferred (Phase 2)",
           "The system shall allow an agent to create and manage produce listings on behalf of one or more farmers"
         ],
         [
           "FR-AGT-02",
-          "New Accepted",
+          "New Deferred (Phase 2)",
           "The system shall allow an agent to negotiate purchase requests on behalf of a farmer and receive buyer communications"
         ],
         [
           "FR-AGT-03",
-          "New Deferred",
+          "New Deferred (Phase 2)",
           "The system shall record agent authority scope farmer consent and revocation with immutable audit trail"
         ],
         [
           "FR-AGT-04",
-          "New Deferred",
+          "New Deferred (Phase 2)",
           "The system shall support farmer delegation revocation of agent authority with immediate effect"
         ],
         [
           "NFR-06",
-          "New Accepted",
+          "New Deferred (Phase 2)",
           "The system shall enforce agent session isolation from farmer and buyer sessions on shared devices"
         ]
       ]
@@ -935,32 +900,32 @@
         [
           "TC-AGT-01",
           "FR-AGT-01",
-          "New test agent creates listing verify farmer ownership link"
+          "Deferred (Phase 2) test agent creates listing verify farmer ownership link"
         ],
         [
           "TC-AGT-02",
           "FR-AGT-02",
-          "New test agent negotiates verify buyer communication routing"
+          "Deferred (Phase 2) test agent negotiates verify buyer communication routing"
         ],
         [
           "TC-AGT-03",
           "FR-AGT-03",
-          "Deferred test authority consent recording"
+          "Deferred (Phase 2) test authority consent recording"
         ],
         [
           "TC-AGT-04",
           "FR-AGT-04",
-          "Deferred test revocation immediate effect"
+          "Deferred (Phase 2) test revocation immediate effect"
         ],
         [
           "TC-NFR-03",
           "NFR-06",
-          "New test agent session isolation on shared device"
+          "Deferred (Phase 2) test agent session isolation on shared device"
         ],
         [
           "TC-PRIV-02",
           "FR-07",
-          "Extended test agent operates within farmer consent boundaries"
+          "Deferred (Phase 2) test agent operates within farmer consent boundaries"
         ]
       ]
     },
@@ -970,7 +935,7 @@
     },
     {
       "type": "para",
-      "text": "Change Log: 2024-11-25 | CR-01 | Sales agent role request from sponsor | Partial Accept (core accepted, authority/consent/revocation deferred) | v1.0 Baseline"
+      "text": "Change Log: 2024-11-25 | CR-01 | Sales agent role request from sponsor | Defer to Post-Pilot (Phase 2) | v1.0 Baseline"
     },
     {
       "type": "h1",
@@ -982,7 +947,7 @@
     },
     {
       "type": "para",
-      "text": "Version History: v1.0 (2024-11-20, Candidate) - Initial baseline Tasks A through E complete. v1.1 (2024-11-25, Candidate) - Change Request CR-01 Partial Accept Tasks F updates. v1.2 (2024-11-28, Candidate) - Desk review corrections DR-01 DR-03 applied final review."
+      "text": "Version History: v1.0 (2024-11-20, Candidate) - Initial baseline (Tasks A-E). v1.1 (2024-11-25, Candidate) - Change Request CR-01 deferred to Post-Pilot (Phase 2) in Task F. v1.2 (2024-11-28, Candidate) - Desk review defects DR-01 through DR-04 logged as open validation items; cross-references and diagram alignment updated."
     },
     {
       "type": "h2",
@@ -992,12 +957,8 @@
       "type": "bullets",
       "items": [
         "IEEE 830 1998 Recommended Practice for Software Requirements Specifications",
-        "ISO 25010 2011 Systems and Software Quality Requirements and Evaluation SQuaRE",
         "Uganda Data Protection and Privacy Act 2019",
-        "URA Guidelines for VAT and Small Business Compliance",
-        "Sommerville I Software Engineering 10th Edition Pearson 2016",
-        "Wiegers K Beatty J Software Requirements 3rd Edition Microsoft Press 2013",
-        "Case Study HarvestLink Regional Produce Marketplace SWE2102 Take Home Exam 2024"
+        "Wiegers K Beatty J Software Requirements 3rd Edition Microsoft Press 2013"
       ]
     },
     {
@@ -1006,7 +967,7 @@
     },
     {
       "type": "para",
-      "text": "I declare that this submission is my own work. I have not collaborated with any other person. Generative AI was used only to proofread my own writing and to format the document according to the specified style guide. No assessed requirements analyses or diagrams were generated by AI. All requirements analyses diagrams and decisions are my own and I can explain and revise every submitted element."
+      "text": "I declare that this submission is my own work. I have not collaborated with another person. GenAI was used to enhance some sentencing of my work and to format the document. Requirements analyses diagrams and decisions are my own and I can explain and revise every submitted element."
     },
     {
       "type": "h2",
@@ -1018,7 +979,7 @@
     },
     {
       "type": "para",
-      "text": "2. PIN-based session switching for shared phones over account linking: Addresses intermittent connectivity and shared device reality without requiring identity verification. Account linking would exclude farmers without phones or with shared access."
+      "text": "2. Explicit session termination and user switching for shared phones (lightweight re-authentication method [TBD] pending field validation): Protects farmer/buyer privacy on shared devices without imposing heavy identity-verification onboarding."
     },
     {
       "type": "h2",
@@ -1026,7 +987,7 @@
     },
     {
       "type": "para",
-      "text": "The agent authority farmer consent and revocation model FR-AGT-03 FR-AGT-04 is deferred as a documented Gap. No stakeholder agreement exists on how agent authority is recorded how farmer consent for delegation is obtained or how revocation takes immediate effect. This limitation means the pilot agent role operates on an informal trust basis without system enforced controls. The sponsor has been informed this creates operational risk for disputes involving agents."
+      "text": "The Sales Agent role and its delegation, consent and revocation workflow (CR-01; FR-AGT-01 through FR-AGT-04, NFR-06) remain deferred to Post-Pilot (Phase 2) as an unresolved limitation. No stakeholder agreement exists on how agent authority is recorded, how farmer consent for delegation is obtained, or how revocation takes immediate effect. Until these governance rules are agreed, phoneless farmers cannot be represented independently by sales agents in the eight-week pilot."
     }
   ]
 }
