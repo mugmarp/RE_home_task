@@ -187,7 +187,31 @@
     },
     {
       "type": "para",
-      "text": "Six focused questions addressing unresolved issues are posed to the relevant stakeholders. Q1 directed to the Sponsor and Farmers: At what stage of negotiation should direct contact and location details become visible, and how should farmer consent be recorded? Q2 directed to Farmers and Buyers: When multiple people share a single phone, how do you currently keep track of separate messages or offers, and what session protection step feels easiest without adding onboarding effort? Q3 directed to Farmers and Buyers: How do network interruptions typically affect your phone use, and what happens to your entries when connectivity drops mid action? Q4 directed to Farmers and Buyers: When a farmer negotiates the same produce with several buyers and confirms one agreement, how should remaining quantities and competing offers be updated? Q5 directed to Buyers and Farmers: Which measurement units cause confusion when comparing listings, and under what conditions if any should mutually confirmed terms ever be modified? Q6 directed to the Administrator: Because payment and transport are arranged outside the pilot, which specific listing or conduct disputes fall under your moderation authority, and what details must be retained in your record of decisions?"
+      "text": "Six focused questions addressing unresolved issues are posed to the relevant stakeholders."
+    },
+    {
+      "type": "para",
+      "text": "Q1 directed to the Sponsor and Farmers: At what stage of negotiation should direct contact and location details become visible, and how should farmer consent be recorded?"
+    },
+    {
+      "type": "para",
+      "text": "Q2 directed to Farmers and Buyers: When multiple people share a single phone, how do you currently keep track of separate messages or offers, and what session protection step feels easiest without adding onboarding effort?"
+    },
+    {
+      "type": "para",
+      "text": "Q3 directed to Farmers and Buyers: How do network interruptions typically affect your phone use, and what happens to your entries when connectivity drops mid action?"
+    },
+    {
+      "type": "para",
+      "text": "Q4 directed to Farmers and Buyers: When a farmer negotiates the same produce with several buyers and confirms one agreement, how should remaining quantities and competing offers be updated?"
+    },
+    {
+      "type": "para",
+      "text": "Q5 directed to Buyers and Farmers: Which measurement units cause confusion when comparing listings, and under what conditions if any should mutually confirmed terms ever be modified?"
+    },
+    {
+      "type": "para",
+      "text": "Q6 directed to the Administrator: Because payment and transport are arranged outside the pilot, which specific listing or conduct disputes fall under your moderation authority, and what details must be retained in your record of decisions?"
     },
     {
       "type": "h2",
