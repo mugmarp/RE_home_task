@@ -26,7 +26,62 @@
     },
     {
       "type": "para",
-      "text": "The HarvestLink platform connects farmers and buyers for produce listings negotiation and agreement confirmation. Payment and transport are arranged outside the pilot and the platform does not verify either. No identity verification service or external market price feed is available for the pilot."
+      "text": "The HarvestLink platform boundary separates internal capabilities from external entities. Data and control flows cross this boundary as follows."
+    },
+    {
+      "type": "table",
+      "header": [
+        "External Entity",
+        "Role",
+        "Flows Crossing Boundary"
+      ],
+      "rows": [
+        [
+          "Smallholder Farmers",
+          "Primary actor",
+          "Produce listings (type quantity unit price location harvest date) outbound; purchase requests counter offers confirmations inbound"
+        ],
+        [
+          "Buyers Traders Aggregators",
+          "Primary actor",
+          "Search queries purchase requests collection dates outbound; listing data counter offers confirmations inbound"
+        ],
+        [
+          "Platform Administrator",
+          "Primary actor",
+          "Dispute decisions suspension actions outbound; disputed listings reports audit trails inbound"
+        ],
+        [
+          "Sponsor Funding Body",
+          "Secondary stakeholder",
+          "Pilot requirements timeline funding outbound; progress reports metrics inbound"
+        ],
+        [
+          "Regulatory Data Protection Authority",
+          "Secondary stakeholder",
+          "Consent records audit logs outbound; compliance guidance legal mandates inbound"
+        ],
+        [
+          "Payment Systems Mobile Money Bank",
+          "External service OUT OF SCOPE",
+          "Payment notifications inbound; no payment processing or verification by HarvestLink"
+        ],
+        [
+          "Transport Logistics Providers",
+          "External service OUT OF SCOPE",
+          "Collection dates inbound; no transport logistics or verification by HarvestLink"
+        ],
+        [
+          "Identity Verification Service",
+          "External service UNAVAILABLE",
+          "No integration available for pilot"
+        ],
+        [
+          "Market Price Feed",
+          "External service UNAVAILABLE",
+          "No integration available for pilot"
+        ]
+      ]
     },
     {
       "type": "h2",
