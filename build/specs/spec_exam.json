@@ -26,15 +26,87 @@
     },
     {
       "type": "para",
-      "text": "The HarvestLink platform boundary separates internal capabilities from external entities. Internal capabilities include farmer produce listing management, buyer search and purchase requests, price negotiation and counter offer workflows, mutual confirmation of agreed terms, privacy and consent controls for location and phone disclosure, shared phone session management with PIN based role switching, and administrative dispute management and account suspension with audit trail. External entities crossing the boundary are Smallholder Farmers and Buyers Traders Aggregators as primary actors exchanging produce listings purchase requests counter offers and confirmations, Platform Administrator exchanging dispute decisions and audit trails, Sponsor Funding Body exchanging pilot requirements and progress metrics, Regulatory Data Protection Authority exchanging consent records and compliance guidance. Payment Systems and Transport Logistics Providers are external services out of scope with no payment or transport verification by HarvestLink. Identity Verification Service and Market Price Feed are external services unavailable for the pilot with no integration available."
+      "text": "The HarvestLink platform boundary separates internal capabilities from external entities. Data and control flows cross the boundary as follows."
+    },
+    {
+      "type": "table",
+      "header": [
+        "External Entity",
+        "Role",
+        "Flows Crossing Boundary"
+      ],
+      "rows": [
+        [
+          "Smallholder Farmers",
+          "Primary actor",
+          "Produce listings (type quantity unit price location harvest date) outbound; purchase requests counter offers confirmations inbound"
+        ],
+        [
+          "Buyers Traders Aggregators",
+          "Primary actor",
+          "Search queries purchase requests collection dates outbound; listing data counter offers confirmations inbound"
+        ],
+        [
+          "Platform Administrator",
+          "Primary actor",
+          "Dispute decisions suspension actions outbound; disputed listings reports audit trails inbound"
+        ],
+        [
+          "Sponsor Funding Body",
+          "Secondary stakeholder",
+          "Pilot requirements timeline funding outbound; progress reports metrics inbound"
+        ],
+        [
+          "Regulatory Data Protection Authority",
+          "Secondary stakeholder",
+          "Consent records audit logs outbound; compliance guidance legal mandates inbound"
+        ]
+      ]
     },
     {
       "type": "h2",
       "text": "A.3 Pilot Scope"
     },
     {
-      "type": "para",
-      "text": "The pilot scope covers the following capabilities within an eight week delivery timeline with low onboarding effort. In scope: farmer produce listing management with type quantity unit price location harvest date and multiple concurrent negotiations for the same produce; buyer search and purchase requests with quantity proposed price and collection date; negotiation process with accept reject counter offer workflow and mutual confirmation of agreed terms before transaction marked agreed; privacy controls for location and phone disclosure with farmer consent; shared phone session management with PIN based role switching; administrative dispute management and account suspension with audit trail. Out of scope: payment processing and verification; transport logistics and verification; identity verification service integration; external market price feed integration; advanced analytics and forecasting; multi language support beyond pilot regions; automated dispute resolution; financial accounting and tax reporting."
+      "type": "table",
+      "header": [
+        "In Scope",
+        "Out of Scope"
+      ],
+      "rows": [
+        [
+          "Farmer produce listing with type quantity unit price location harvest date",
+          "Payment processing and verification"
+        ],
+        [
+          "Buyer search and purchase request with quantity proposed price collection date",
+          "Transport logistics and verification"
+        ],
+        [
+          "Negotiation accept reject counter offer workflow",
+          "Identity verification service integration"
+        ],
+        [
+          "Mutual confirmation of agreed terms before transaction marked agreed",
+          "External market price feed integration"
+        ],
+        [
+          "Farmer may list same produce while negotiating with multiple buyers",
+          "Advanced analytics and forecasting"
+        ],
+        [
+          "Privacy controls for location and phone disclosure with farmer consent",
+          "Multi language support beyond pilot regions"
+        ],
+        [
+          "Shared phone session management with PIN based role switching",
+          "Automated dispute resolution"
+        ],
+        [
+          "Admin dispute management and account suspension with audit trail",
+          "Financial accounting and tax reporting"
+        ]
+      ]
     },
     {
       "type": "h2",
