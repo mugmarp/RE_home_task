@@ -18,7 +18,7 @@
     },
     {
       "type": "para",
-      "text": "Smallholder farmers in western Uganda lack a reliable digital channel to reach buyers. Buyers face outdated listings inconsistent units and sellers changing agreed terms. Farmers fear exposing precise location and phone number to strangers. Users share phones and experience intermittent connectivity. An administrator must manage disputed listings and suspend abusive accounts while retaining decision records. The sponsor requires a pilot in eight weeks with low onboarding effort."
+      "text": "In western Uganda, produce buyers cannot rely on listings or agreements due to outdated quantities, inconsistent measurement units and sellers who are the farmers changing agreed terms while smallholder farmers fear exposing their precise location and telephone number to strangers."
     },
     {
       "type": "h2",
@@ -182,22 +182,23 @@
     {
       "type": "bullets",
       "items": [
-        "Target: Farmers buyers administrators 5 to 8 participants each group",
-        "Focus: Current pain points negotiation workflows privacy concerns shared phone usage",
+        "Target: Sponsor Administrator 5 to 8 participants each",
+        "Focus: Policy gaps missing farmer consent arrangement sponsor draft visibility proposal governance rules for disputes suspensions audit logs within eight week constraint",
         "Duration: 30 to 45 minutes per interview remote or in person",
         "Output: Recorded notes coded for requirements gaps and assumptions"
       ]
     },
     {
       "type": "h3",
-      "text": "Technique 2 Environmental Scan and Document Analysis"
+      "text": "Technique 2 Contextual Inquiry Field Observation"
     },
     {
       "type": "bullets",
       "items": [
-        "Target: Ugandan agricultural market reports URA guidelines data protection regulations existing platform studies",
-        "Focus: Regulatory constraints market norms connectivity patterns digital literacy levels",
-        "Output: Contextual evidence base for assumptions and gap identification"
+        "Target: Smallholder Farmers Buyers in western Uganda",
+        "Focus: Real world operating conditions shared phones intermittent connectivity local measurement units during trading",
+        "Duration: 60 to 90 minutes per session in situ",
+        "Output: Observation notes coded for operating conditions constraints and unspoken workflows"
       ]
     },
     {
@@ -214,33 +215,33 @@
       "rows": [
         [
           "Q1",
-          "What specific location granularity village GPS coordinates is acceptable to farmers for buyer visibility?",
-          "Gap - requires stakeholder confirmation"
+          "At what stage of negotiation should direct contact and location details become visible, and how should farmer consent be recorded?",
+          "Sponsor Farmers"
         ],
         [
           "Q2",
-          "What is the maximum acceptable negotiation duration before a buyer request expires?",
-          "Assumption - needs sponsor confirmation"
+          "When multiple people share a single phone, how do you currently keep track of separate messages or offers, and what session protection step feels easiest without adding onboarding effort?",
+          "Farmers Buyers"
         ],
         [
           "Q3",
-          "How should the platform handle a farmer who loses access to their shared phone?",
-          "Gap - requires stakeholder confirmation"
+          "How do network interruptions typically affect your phone use, and what happens to your entries when connectivity drops mid action?",
+          "Farmers Buyers"
         ],
         [
           "Q4",
-          "What constitutes an abusive account warranting suspension versus a disputed listing?",
-          "Assumption - needs admin confirmation"
+          "When a farmer negotiates the same produce with several buyers and confirms one agreement, how should remaining quantities and competing offers be updated?",
+          "Farmers Buyers"
         ],
         [
           "Q5",
-          "Is there a minimum viable farmer consent model for location disclosure that satisfies both privacy and buyer trust?",
-          "Gap - requires stakeholder confirmation"
+          "Which measurement units cause confusion when comparing listings, and under what conditions if any should mutually confirmed terms ever be modified?",
+          "Buyers Farmers"
         ],
         [
           "Q6",
-          "What audit trail retention period satisfies regulatory and sponsor requirements?",
-          "Assumption - needs sponsor confirmation"
+          "Because payment and transport are arranged outside the pilot, which specific listing or conduct disputes fall under your moderation authority, and what details must be retained in your record of decisions?",
+          "Administrator"
         ]
       ]
     },
@@ -318,6 +319,10 @@
       "text": "TASK B: SRS EXTRACT FUNCTIONAL AND NON FUNCTIONAL REQUIREMENTS"
     },
     {
+      "type": "para",
+      "text": "Because the sponsor's visibility rule is only a draft proposal with no agreed farmer consent arrangement, and rules on multi buyer inventory deduction, offer expiration, and delivery channel remain unapproved, requirements below use configurable policy rules [TBD] rather than treating unapproved assumptions as fixed policy."
+    },
+    {
       "type": "h2",
       "text": "B.1 Functional Requirements"
     },
@@ -325,6 +330,7 @@
       "type": "table",
       "header": [
         "ID",
+        "Topic Area",
         "Requirement",
         "Priority",
         "Source Rationale",
@@ -332,81 +338,84 @@
       ],
       "rows": [
         [
-          "FR-NEG-01",
-          "The system shall allow a farmer to create a produce listing specifying type estimated quantity unit asking price location and expected harvest date",
-          "High",
-          "Case study core listing capability",
-          "Unit test create listing with all fields verify persistence"
+          "FR-01",
+          "Quantity & Unit Consistency",
+          "The system shall allow a farmer to create a produce listing containing produce type estimated quantity a unit chosen from a configurable list of standardized units asking price general location and expected harvest date",
+          "Must",
+          "Case text Farmers list those six fields buyers complain of inconsistent units",
+          "Test Submit a listing with an unstandardized unit rejected and with a standardized unit from the list saved"
         ],
         [
-          "FR-NEG-02",
-          "The system shall allow a buyer to search listings by produce type location price range and harvest date",
-          "High",
-          "Case study buyer search need",
-          "Integration test search with multiple filters verify results accuracy"
+          "FR-02",
+          "Quantity Consistency",
+          "The system shall allow a farmer to edit the available quantity on an active listing at any time and shall display the listing's current available quantity and last modified time to buyers while keeping automatic quantity deduction across concurrent negotiations configurable [TBD auto deduct vs manual update]",
+          "Must",
+          "Case text Buyers complain of outdated quantities while farmers negotiate with several buyers",
+          "Test Update a listing's quantity as a farmer and verify the updated quantity and timestamp immediately appear in buyer search results"
         ],
         [
-          "FR-NEG-03",
-          "The system shall allow a buyer to send a purchase request specifying quantity proposed price and collection date",
-          "High",
-          "Case study purchase request capability",
-          "Unit test create request verify linkage to listing"
+          "FR-03",
+          "Negotiation",
+          "The system shall allow a buyer to search active listings and submit a purchase request specifying desired quantity proposed price and collection date",
+          "Must",
+          "Case text Buyers search listings and send purchase requests specifying quantity proposed price and collection date",
+          "Test Search active listings submit a request with all three parameters and verify it appears in the farmer's incoming requests"
         ],
         [
-          "FR-NEG-04",
-          "The system shall allow a farmer to accept reject or counter a purchase request with a revised price or quantity",
-          "High",
-          "Case study negotiation workflow",
-          "Integration test accept reject counter offer verify state transitions"
+          "FR-04",
+          "Negotiation",
+          "The system shall allow a farmer to accept reject or propose a counter offer modifying quantity price or collection date on a purchase request and allow the buyer to accept reject or counter a farmer's counter offer",
+          "Must",
+          "Case text A farmer may accept reject or propose a different offer",
+          "Test Execute accept reject and counter offer sequences and verify each offer transitions to the expected state"
         ],
         [
-          "FR-NEG-05",
-          "The system shall require both farmer and buyer to confirm agreed terms before marking a transaction as agreed",
-          "High",
-          "Case study mutual confirmation rule",
-          "Integration test dual confirmation verify transaction state agreed"
+          "FR-05",
+          "Negotiation Concurrent Offers",
+          "The system shall allow a farmer to maintain multiple open purchase requests simultaneously on the same produce listing without blocking incoming requests unless the farmer marks the listing unavailable [TBD auto close rule]",
+          "Should",
+          "Case text Farmers may list the same produce while negotiating with several buyers",
+          "Test Submit two purchase requests from two distinct buyers for the same listing and verify both remain open for farmer action"
         ],
         [
-          "FR-NEG-06",
-          "The system shall allow a farmer to list the same produce while simultaneously negotiating with multiple buyers",
-          "High",
-          "Case study multiple concurrent negotiations",
-          "Unit test create listing verify multiple active requests allowed"
+          "FR-06",
+          "Confirmation of Agreed Terms",
+          "The system shall mark a transaction as Agreed only after both the buyer and the farmer explicitly confirm the identical final terms quantity unit price and collection date and shall prevent either party from altering confirmed terms unilaterally",
+          "Must",
+          "Case text Buyer and farmer must both confirm the final terms before a transaction is marked agreed and sellers changing agreed terms",
+          "Test Confirm terms as buyer only status stays Pending Confirmation confirm as farmer status becomes Agreed attempt to edit terms as farmer rejected"
         ],
         [
-          "FR-QTY-01",
-          "The system shall normalize quantity units to a standard base unit for comparison and display both original and normalized values",
-          "High",
-          "Buyer complaint inconsistent units",
-          "Unit test unit conversion verify display consistency"
+          "FR-07",
+          "Privacy & Consent",
+          "The system shall enforce a configurable visibility and consent rule controlling when a farmer's telephone number and precise farm location are disclosed to buyers blocking public disclosure until a valid consent arrangement is configured and recorded [TBD immediate vs post confirmation disclosure pending sponsor farmer agreement]",
+          "Must",
+          "Case text Farmers fear revealing precise location phone to strangers sponsor proposed immediate visibility No farmer consent arrangement has been agreed",
+          "Test and Inspection Verify contact location fields are governed by a configurable consent flag and cannot be exposed without a recorded farmer consent state"
         ],
         [
-          "FR-QTY-02",
-          "The system shall flag listings with quantities older than a configurable threshold as potentially stale",
-          "Medium",
-          "Buyer complaint outdated quantities",
-          "Unit test stale flag trigger verify notification"
+          "FR-08",
+          "Shared Phone Use",
+          "The system shall provide an explicit session termination user switch function that clears the active user context on the device so a subsequent user on the same phone cannot access the prior user's listings offers or contact details without authenticating",
+          "Must",
+          "Case text Some users share phones and low onboarding effort",
+          "Test Log in as User A trigger session termination and verify User B on the same device cannot view User A's account data without separate login"
         ],
         [
-          "FR-PRIV-01",
-          "The system shall disclose farmer phone number and precise location to a buyer only after the farmer grants explicit consent for that specific buyer or listing",
-          "High",
-          "Farmer privacy concern sponsor rule critique",
-          "Integration test consent grant verify disclosure verify denial blocks access"
+          "FR-09",
+          "Administration Disputes",
+          "The system shall allow an administrator to flag a listing as disputed restrict buyer requests on disputed listings while under review [TBD hide vs warn] and record a resolution status",
+          "Must",
+          "Case text An administrator needs to manage disputed listings",
+          "Test Flag a listing as disputed via an admin account and verify its status updates and buyer request restrictions apply"
         ],
         [
-          "FR-SHA-01",
-          "The system shall support shared phone usage via PIN protected session switching between farmer and buyer roles on the same device",
-          "Medium",
-          "Case study shared phone constraint",
-          "Integration test role switch verify data isolation per session"
-        ],
-        [
-          "FR-ADM-01",
-          "The system shall allow an administrator to review disputed listings suspend abusive accounts and record decisions with timestamp and rationale in an immutable audit trail",
-          "High",
-          "Case study admin dispute management need",
-          "Integration test dispute review suspend account verify audit trail entry"
+          "FR-10",
+          "Administration Suspensions Records",
+          "The system shall allow an administrator to suspend an abusive user account revoking access to create listings or send respond to offers and shall store a persistent non editable record of every dispute and suspension decision decision type target ID administrator ID reason and timestamp",
+          "Must",
+          "Case text and suspend abusive accounts but must retain a record of decisions",
+          "Test and Inspection Suspend a user account verify blocked actions and confirm the stored decision record contains all required fields and rejects edit delete attempts"
         ]
       ]
     },
@@ -415,9 +424,14 @@
       "text": "B.2 Non Functional Requirements"
     },
     {
+      "type": "para",
+      "text": "Target metrics marked [TBD baseline to confirm with sponsor] are explicitly stated as measurable acceptance thresholds rather than pretending the brief provided exact numbers."
+    },
+    {
       "type": "table",
       "header": [
         "ID",
+        "Quality Attribute Area",
         "Requirement",
         "Priority",
         "Source Rationale",
@@ -425,39 +439,44 @@
       ],
       "rows": [
         [
-          "NFR-PRIV-01",
-          "The system shall not disclose any farmer personal data phone location without explicit consent logged with timestamp and scope",
-          "High",
-          "Farmer privacy concern Ugandan data protection law",
-          "Penetration test attempt unauthorized access verify audit log consent check"
+          "NFR-01",
+          "Usability Low Onboarding Effort",
+          "First time farmers and buyers shall be able to complete account setup and create a listing or submit a purchase request in 4 steps or fewer and within 5 minutes [TBD target threshold] without assisted training",
+          "Must",
+          "Case text The sponsor requires a pilot in eight weeks and wants low onboarding effort",
+          "Usability Test Time a sample of pilot farmers and buyers completing registration and first task without assistance count interaction steps"
         ],
         [
-          "NFR-PER-01",
-          "The system shall complete a negotiation cycle listing to agreed transaction within 2 minutes on a 3G connection for 95 percent of interactions",
-          "Medium",
-          "Intermittent connectivity low onboarding effort",
-          "Load test simulate 3G latency measure negotiation completion time"
+          "NFR-02",
+          "Reliability Intermittent Connectivity",
+          "If network connectivity is lost during form submission listing creation offer or confirmation the client shall retain entered field values locally and ensure retrying the request results in 0 lost inputs and 0 duplicate records",
+          "Must",
+          "Case text Some users experience intermittent connectivity",
+          "Test Disconnect network mid submission reconnect retry submission and verify input preservation and single record creation"
         ],
         [
-          "NFR-AVA-01",
-          "The system shall support offline listing draft creation with synchronization when connectivity is restored",
-          "Medium",
-          "Intermittent connectivity shared phone constraint",
-          "Integration test offline draft create restore sync verify data integrity"
+          "NFR-03",
+          "Security Privacy Shared Phone Session Isolation",
+          "Any authenticated user session shall automatically expire after 5 minutes [TBD timeout threshold] of inactivity clearing cached screen data on the device so a subsequent user sharing the phone cannot view prior session information",
+          "Must",
+          "Case text Some users share phones and farmer privacy concerns",
+          "Test Leave an authenticated session idle past the configured timeout on a shared test device and verify automatic logout and absence of cached personal data"
         ],
         [
-          "NFR-SEC-01",
-          "The system shall enforce role based access control separating farmer buyer administrator agent sessions with PIN based switching on shared devices",
-          "High",
-          "Shared phone usage admin audit trail",
-          "Security test role escalation attempt verify session isolation"
+          "NFR-04",
+          "Auditability Retention Admin Decisions",
+          "100 percent of administrative dispute and account suspension decisions shall be persisted upon execution and retained intact with 0 percent data loss or modification throughout the entire 8 week pilot and required audit window [TBD]",
+          "Must",
+          "Case text An administrator must retain a record of decisions and pilot in eight weeks",
+          "Test and Log Audit Perform a batch of admin decisions attempt modification deletion and verify 100 percent retention and integrity across pilot duration"
         ],
         [
-          "NFR-USR-01",
-          "The system shall achieve a task success rate of 80 percent for first time farmers completing a listing without assistance",
-          "Medium",
-          "Low onboarding effort sponsor requirement",
-          "Usability test 10 first time farmers measure completion rate"
+          "NFR-05",
+          "Boundary Compliance No Payment Transport Verification",
+          "0 percent of screens notifications or exported transaction records shall display payment confirmation or transport verification statuses and 100 percent of Agreed transactions shall display an explicit notice that payment and transport occur outside HarvestLink",
+          "Must",
+          "Case text Payment and transport are arranged outside the pilot the platform must not claim to verify either",
+          "Inspection Review all UI templates messages and data models for Agreed transactions to verify the notice appears and no verification claims exist"
         ]
       ]
     },
@@ -555,7 +574,7 @@
     },
     {
       "type": "para",
-      "text": "The following activity diagram describes the offer negotiation flow including counter offer and rejected or expired offer paths. It is consistent with FR-NEG-03 FR-NEG-04 FR-NEG-05."
+      "text": "The following activity diagram describes the offer negotiation flow including counter offer and rejected or expired offer paths. It is consistent with FR-03 FR-04 FR-06."
     },
     {
       "type": "para",
@@ -763,56 +782,56 @@
       "rows": [
         [
           "Farmers list produce for buyers to find",
-          "FR-NEG-01",
+          "FR-01",
           "US-01 Create listing",
           "Submit complete listing verify search visibility",
           "Listing appears in search with all fields"
         ],
         [
           "Buyers request purchase with terms",
-          "FR-NEG-03",
+          "FR-03",
           "US-02 Send purchase request",
           "Buyer sends request farmer receives notification",
           "Request linked to listing farmer notified"
         ],
         [
           "Negotiation accept reject counter offer",
-          "FR-NEG-04",
+          "FR-04",
           "US-02 Counter offer flow",
           "Farmer counters buyer accepts both confirm",
           "Transaction state AGREED"
         ],
         [
           "Mutual confirmation before agreed",
-          "FR-NEG-05",
+          "FR-06",
           "US-02 Dual confirmation",
           "Both confirm same terms verify state",
           "State AGREED only after both confirm"
         ],
         [
           "Inconsistent units confuse buyers",
-          "FR-QTY-01",
+          "FR-01",
           "US-01 Quantity display",
           "List in kg display normalized to kg and original unit",
           "Both values shown consistent"
         ],
         [
           "Outdated quantities mislead buyers",
-          "FR-QTY-02",
+          "FR-02",
           "US-01 Stale flag",
           "Listing older than threshold flagged",
           "Stale indicator shown to buyers"
         ],
         [
           "Farmer privacy location phone",
-          "FR-PRIV-01",
+          "FR-07",
           "US-03 Consent disclosure",
           "Buyer views without consent then with consent",
           "Hidden without consent shown with consent"
         ],
         [
           "Admin dispute management audit trail",
-          "FR-ADM-01",
+          "FR-10",
           "US-04 Admin actions",
           "Admin suspends account review audit trail",
           "Immutable log with timestamp rationale"
@@ -824,40 +843,40 @@
       "text": "E.2 Desk Review Defects and Unresolved Issues"
     },
     {
-      "type": "table",
-      "header": [
-        "Defect ID",
-        "Requirement",
-        "Issue",
-        "Correction Validation Question"
-      ],
-      "rows": [
-        [
-          "DR-01",
-          "FR-NEG-04",
-          "No limit on counter offer rounds could lead to infinite negotiation",
-          "Correction: Add maximum 3 counter offer rounds per request. Validation: Is 3 rounds acceptable to sponsor"
-        ],
-        [
-          "DR-02",
-          "FR-PRIV-01",
-          "Consent model does not address farmer delegation to agent Task F",
-          "Validation Question: How should agent consent interact with farmer consent when agent manages listings"
-        ],
-        [
-          "DR-03",
-          "FR-QTY-02",
-          "Stale threshold value not defined configurable but no default",
-          "Correction: Default threshold 7 days configurable by admin. Validation: Is 7 days appropriate for produce types"
-        ],
-        [
-          "DR-04",
-          "NFR-PER-01",
-          "2 minute negotiation cycle on 3G may be unrealistic for multi round counter offers",
-          "Validation Question: Should the 2 minute target apply per interaction or end to end. Is 3G baseline still valid"
-        ]
-      ]
-    },
+          "type": "table",
+          "header": [
+            "Defect ID",
+            "Requirement",
+            "Issue",
+            "Correction Validation Question"
+          ],
+          "rows": [
+            [
+              "DR-01",
+              "FR-04",
+              "No limit on counter offer rounds could lead to infinite negotiation",
+              "Correction Add maximum 3 counter offer rounds per request Validation Is 3 rounds acceptable to sponsor"
+            ],
+            [
+              "DR-02",
+              "FR-07",
+              "Consent model does not address farmer delegation to agent Task F",
+              "Validation Question How should agent consent interact with farmer consent when agent manages listings"
+            ],
+            [
+              "DR-03",
+              "FR-02",
+              "Stale threshold value not defined configurable but no default",
+              "Correction Default threshold 7 days configurable by admin Validation Is 7 days appropriate for produce types"
+            ],
+            [
+              "DR-04",
+              "NFR-02",
+              "5 minute negotiation cycle on 3G may be unrealistic for multi round counter offers",
+              "Validation Question Should the 5 minute target apply per interaction or end to end Is 3G baseline still valid"
+            ]
+          ]
+        },
     {
       "type": "h1",
       "text": "TASK F: CHANGE REQUEST SALES AGENT ROLE"
@@ -868,7 +887,7 @@
     },
     {
       "type": "para",
-      "text": "The baseline requirements set consists of FR-NEG-01 through FR-ADM-01 and NFR-PRIV-01 through NFR-USR-01 as defined in Task B. User stories US-01 through US-04 and the negotiation activity diagram in Task C. The consent workflow and roles matrix in Task D. The traceability matrix and desk review in Task E."
+      "text": "The baseline requirements set consists of FR-01 through FR-10 and NFR-01 through NFR-05 as defined in Task B. User stories US-01 through US-04 and the negotiation activity diagram in Task C. The consent workflow and roles matrix in Task D. The traceability matrix and desk review in Task E."
     },
     {
       "type": "h2",
@@ -917,7 +936,7 @@
         ],
         [
           "Non Functional Requirements",
-          "NFR-SEC-01 extends to agent session isolation NFR-USR-01 extends to agent onboarding",
+          "NFR-03 extends to agent session isolation NFR-01 extends to agent onboarding",
           "Low"
         ],
         [
@@ -1013,7 +1032,7 @@
         ],
         [
           "TC-PRIV-02",
-          "FR-PRIV-01",
+          "FR-07",
           "Extended test agent operates within farmer consent boundaries"
         ]
       ]
