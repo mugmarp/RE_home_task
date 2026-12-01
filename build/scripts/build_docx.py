@@ -92,7 +92,7 @@ def clean(text: str) -> str:
     # remove remaining quotes and apostrophes
     text = text.replace('"', "")
     text = text.replace("'", "")
-    # --- hyphen protection: preserve REQ IDs and SQL minus operators ---
+    # --- hyphen protection: preserve REQ IDs, SQL minus operators, and compound adjectives ---
     req_ids = []
     sql_minuses = []
 
@@ -105,6 +105,8 @@ def clean(text: str) -> str:
     # Protect actual requirement IDs: REQ-FUN-XXX-NN, REQ-NFR-XXX-NN, FR-XXX-NN, NFR-XXX-NN
     text = re.sub(r'REQ-(?:FUN|NFR)-[A-Z]{3,}-\d{2}', protect_req_id, text)
     text = re.sub(r'(?:FR|NFR)-[A-Z]{3,}-\d{2}', protect_req_id, text)
+    # Protect sequential FR/NFR IDs: FR-01, FR-10, NFR-01, NFR-05
+    text = re.sub(r'(?:FR|NFR)-\d{2}', protect_req_id, text)
     text = re.sub(r'(?:US|EPIC)-\d{2}', protect_req_id, text)
     # Protect dates YYYY-MM-DD
     text = re.sub(r'\d{4}-\d{2}-\d{2}', protect_req_id, text)
@@ -117,6 +119,14 @@ def clean(text: str) -> str:
     # Protect template patterns: REQ-FUN-<MODULE>-<NN>, REQ-NFR-<MODULE>-<NN>
     text = re.sub(r'REQ-(?:FUN|NFR)-<[A-Z_]+>-<[A-Z0-9_]+>', protect_req_id, text)
 
+    # Protect compound adjectives (common patterns like eight-week, PIN-based, auto-deduct, etc.)
+    compound_adjectives = []
+    def protect_compound(match):
+        compound_adjectives.append(match.group(0))
+        return f"__COMPOUND_{len(compound_adjectives)-1}__"
+    # Pattern: word-word where both parts are alphabetic, 2+ chars each
+    text = re.sub(r'\b([a-zA-Z]{2,})\-([a-zA-Z]{2,})\b', protect_compound, text)
+
     def protect_sql_minus(match):
         sql_minuses.append(match.group(0))
         return f"__SQL_MINUS_{len(sql_minuses)-1}__"
@@ -125,6 +135,15 @@ def clean(text: str) -> str:
 
     # now safe to replace remaining layout/text hyphens with spaces
     text = text.replace("-", " ")
+
+    # restore protected patterns
+    for i, original in enumerate(req_ids):
+        text = text.replace(f"__REQ_ID_{i}__", original)
+    for i, original in enumerate(sql_minuses):
+        text = text.replace(f"__SQL_MINUS_{i}__", original)
+    for i, original in enumerate(compound_adjectives):
+        text = text.replace(f"__COMPOUND_{i}__", original)
+    # --- end hyphen protection ---
 
     # restore protected patterns
     for i, original in enumerate(req_ids):
