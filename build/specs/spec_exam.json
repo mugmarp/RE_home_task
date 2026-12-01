@@ -157,26 +157,26 @@
     },
     {
       "type": "h3",
-      "text": "Technique 1 Semi Structured Interviews"
+      "text": "Technique 1 Structured Interviews with Sponsor and Administrator"
     },
     {
       "type": "bullets",
       "items": [
-        "Target: Sponsor Administrator 5 to 8 participants each",
-        "Focus: Policy gaps missing farmer consent arrangement sponsor draft visibility proposal governance rules for disputes suspensions audit logs within eight week constraint",
+        "Purpose: Clarify eight week pilot priorities negotiate a consent based alternative to the sponsor visibility rule and define exact criteria and audit fields for disputes and suspensions",
+        "Target: Sponsor and Administrator five to eight participants each",
         "Duration: 30 to 45 minutes per interview remote or in person",
         "Output: Recorded notes coded for requirements gaps and assumptions"
       ]
     },
     {
       "type": "h3",
-      "text": "Technique 2 Contextual Inquiry Field Observation"
+      "text": "Technique 2 Observation Over Farmers and Buyers"
     },
     {
       "type": "bullets",
       "items": [
-        "Target: Smallholder Farmers Buyers in western Uganda",
-        "Focus: Real world operating conditions shared phones intermittent connectivity local measurement units during trading",
+        "Purpose: Observe how shared phones intermittent connectivity and local measurement units work in real trading environments without relying on idealized interview answers",
+        "Target: Smallholder Farmers and Buyers in western Uganda",
         "Duration: 60 to 90 minutes per session in situ",
         "Output: Observation notes coded for operating conditions constraints and unspoken workflows"
       ]
