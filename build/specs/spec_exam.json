@@ -653,7 +653,7 @@
         [
           "1",
           "Farmer",
-          "Creates listing sets default consent level None Buyer Specific or Public",
+          "Creates listing sets default consent level None or Buyer Specific",
           "Stores consent preference with listing"
         ],
         [
@@ -666,7 +666,7 @@
           "3",
           "Buyer",
           "Sends purchase request",
-          "Notifies farmer of request includes buyer profile rating history"
+          "Notifies farmer of request includes buyer profile"
         ],
         [
           "4",
@@ -728,13 +728,6 @@
           "Only for dispute resolution",
           "No",
           "Yes all listings"
-        ],
-        [
-          "Sales Agent Task F",
-          "Only with farmer delegation",
-          "Only with farmer delegation",
-          "Only with farmer delegation",
-          "Only delegated listings"
         ]
       ]
     },
@@ -858,11 +851,11 @@
               "Correction Add maximum 3 counter offer rounds per request Validation Is 3 rounds acceptable to sponsor"
             ],
             [
-              "DR-02",
-              "FR-07",
-              "Consent model does not address farmer delegation to agent Task F",
-              "Validation Question How should agent consent interact with farmer consent when agent manages listings"
-            ],
+                        "DR-02",
+                        "FR-07",
+                        "Consent model does not address how consent state persists across shared phone sessions",
+                        "Validation Question How should consent scope survive session termination and user switching on shared devices"
+                      ],
             [
               "DR-03",
               "FR-02",
@@ -987,7 +980,7 @@
           "The system shall support farmer delegation revocation of agent authority with immediate effect"
         ],
         [
-          "NFR-SEC-02",
+          "NFR-06",
           "New Accepted",
           "The system shall enforce agent session isolation from farmer and buyer sessions on shared devices"
         ]
@@ -1026,8 +1019,8 @@
           "Deferred test revocation immediate effect"
         ],
         [
-          "TC-SEC-03",
-          "NFR-SEC-02",
+          "TC-NFR-03",
+          "NFR-06",
           "New test agent session isolation on shared device"
         ],
         [
