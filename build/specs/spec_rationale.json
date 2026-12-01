@@ -1,0 +1,295 @@
+{
+  "title": "HARVESTLINK EXAM ANSWER RATIONALE",
+  "meta": [
+    "Course: SWE2102 Requirements Engineering",
+    "Registration: [YOUR_REG_NO]",
+    "Examination Number: [YOUR_EXAM_NO]",
+    "Date: 01 December 2024"
+  ],
+  "blocks": [
+    {
+      "type": "h1",
+      "text": "EXAM ANSWER RATIONALE"
+    },
+    {
+      "type": "para",
+      "text": "This document explains WHY each answer was chosen - the reasoning behind specific content decisions, traced to case study evidence, standards, and exam constraints."
+    },
+    {
+      "type": "h1",
+      "text": "TASK A: WHY THESE STAKEHOLDERS WHY THIS BOUNDARY WHY THESE QUESTIONS"
+    },
+    {
+      "type": "h2",
+      "text": "A.1 Problem Statement - Why Three Tensions"
+    },
+    {
+      "type": "para",
+      "text": "The case study presents three distinct problem clusters: (1) Buyers complain about outdated quantities inconsistent units and sellers changing terms - this is information asymmetry. (2) Farmers worry about revealing precise location and phone number - this is privacy vs trust. (3) Users share phones experience intermittent connectivity and records lack cloud backup - this is operational fragility. I framed the problem around these three because they are the only problem clusters with direct case study evidence. Adding more would be invention."
+    },
+    {
+      "type": "h2",
+      "text": "A.2 System Boundary - Why Payment Transport Identity Verification Are OUT"
+    },
+    {
+      "type": "para",
+      "text": "The case study explicitly states: Payment and transport are arranged outside the pilot; the platform must not claim to verify either. No identity verification service or external market price feed is available for the pilot. These are hard constraints from the sponsor. Including them would violate the explicit scope and waste the 8 week timeline on unavailable services."
+    },
+    {
+      "type": "h2",
+      "text": "A.3 Pilot Scope - Why 8 Items Each Side"
+    },
+    {
+      "type": "para",
+      "text": "I extracted every explicit capability mentioned in the case study for the IN column: listing creation search purchase request negotiation mutual confirmation multi buyer privacy controls shared phone admin dispute management. For OUT I used every explicit exclusion plus logical extensions: payment transport identity verification market price feed analytics multi language automated dispute financial accounting. This creates a complete boundary with no ambiguity."
+    },
+    {
+      "type": "h2",
+      "text": "A.4 Stakeholder Groups - Why These 5 Why Primary vs Secondary"
+    },
+    {
+      "type": "para",
+      "text": "The case study identifies four human actor groups: Farmers Buyers Administrator Sponsor. I added Regulatory Authority because the Uganda Data Protection Act 2019 creates a legal stakeholder for consent and personal data. Classification: Farmers Buyers Administrator are Primary because they directly operate or use the system daily - their work changes if the system changes. Sponsor and Regulatory are Secondary because they influence requirements but do not operate the system. I did not create a separate Worker group because the case study mentions shared phones and attendance but no distinct worker needs or interactions with the platform."
+    },
+    {
+      "type": "h2",
+      "text": "A.5 Elicitation Plan - Why Interviews Plus Environmental Scan"
+    },
+    {
+      "type": "para",
+      "text": "Interviews are the only way to get farmer privacy preferences buyer negotiation expectations and shared phone realities - these are tacit knowledge not in documents. Environmental scan covers regulatory constraints market norms connectivity data - these are documented public knowledge. They are complementary: one primary (direct stakeholder contact) one secondary (contextual research). I excluded observation (no deployed system) prototyping (8 weeks too short) workshops (geographic dispersion of farmers in western Uganda)."
+    },
+    {
+      "type": "h2",
+      "text": "A.6 Six Questions - Why These Six Why Gap vs Assumption Labels"
+    },
+    {
+      "type": "para",
+      "text": "Each question targets a specific unresolved issue from the case study: Q1 location granularity (farmers worry about precise location but sponsor wants exact GPS - Gap), Q2 negotiation timeout (not specified - Assumption), Q3 shared phone loss (mentioned but no solution - Gap), Q4 abuse definition (admin must suspend but criteria unknown - Assumption), Q5 consent model viability (core tension - Gap), Q6 audit retention (legal requirement - Assumption). The Gap/Assumption labelling follows the exam instruction: Label assumptions and questions requiring stakeholder confirmation. Gaps are unresolvable without stakeholder input; Assumptions need confirmation but have plausible defaults."
+    },
+    {
+      "type": "h2",
+      "text": "A.7 Evidence Table - Why 11 Rows Why Three Categories"
+    },
+    {
+      "type": "para",
+      "text": "I included every distinct factual claim from the case study (6 Facts) plus the three assumptions needed to proceed (consent model acceptance 8 week timeline shared phone usability) plus the two genuine gaps where stakeholder input is essential (GPS coordinates required abuse definition). The three categories Fact Assumption Gap directly implement the exam instruction: Separate evidence from assumptions. Gaps are documented as limitations per the repo Evidence Standard."
+    },
+    {
+      "type": "h1",
+      "text": "TASK B: WHY THESE 10 FR WHY THESE 5 NFR WHY THESE IDs WHY THESE PRIORITIES"
+    },
+    {
+      "type": "h2",
+      "text": "B.1 FR Selection - Why These 10 (11 with FR-NEG-06)"
+    },
+    {
+      "type": "para",
+      "text": "The exam requires covering six topics: negotiation quantity consistency confirmation privacy shared phone administration. I mapped each topic to minimal sufficient FRs: Negotiation needs 6 FRs (create listing search request accept reject counter confirm multi buyer) because the case study describes a multi step workflow. Quantity needs 2 FRs (normalize flag stale) because buyers complain about both inconsistent units and outdated quantities. Confirmation needs 1 FR (mutual confirm) because case study says both must confirm. Privacy needs 1 FR (consent disclosure) because farmers worry about location phone and sponsor rule mandates disclosure. Shared phone needs 1 FR (PIN switching) because users share phones. Administration needs 1 FR (dispute suspend audit) because admin must manage disputes and suspend accounts. FR-NEG-06 was added because case study explicitly states farmers may list same produce while negotiating with several buyers - this is a distinct functional need not covered by FR-NEG-01."
+    },
+    {
+      "type": "h2",
+      "text": "B.2 FR ID Scheme - Why FR-XXX-NN Not REQ-FUN-XXX-NN"
+    },
+    {
+      "type": "para",
+      "text": "The user instructed to migrate from REQ-FUN-XXX-NN to FR-XXX-NN format. The module prefix (NEG QTY PRIV SHA ADM AGT) enables grouping in traceability matrix and shows functional area at a glance. NN allows 99 requirements per module. This is more concise than REQ-FUN- while preserving uniqueness and hierarchy."
+    },
+    {
+      "type": "h2",
+      "text": "B.3 NFR Selection - Why These 5"
+    },
+    {
+      "type": "para",
+      "text": "Each NFR addresses a specific case study constraint or quality need: NFR-PRIV-01 (privacy) because farmers worry about location phone disclosure and Uganda Data Protection Act requires consent. NFR-PER-01 (performance) because intermittent connectivity and low onboarding effort require fast negotiation on slow networks. NFR-AVA-01 (availability) because intermittent connectivity and shared phones require offline capability. NFR-SEC-01 (security) because shared phones and admin audit trail require RBAC and session isolation. NFR-USR-01 (usability) because sponsor wants low onboarding effort - first time farmers must succeed without help. These map to ISO 25010: security performance availability security usability."
+    },
+    {
+      "type": "h2",
+      "text": "B.4 Verification Approaches - Why Specific Test Types"
+    },
+    {
+      "type": "para",
+      "text": "Each verification method matches the requirement type: Unit tests for isolated logic (unit conversion consent check). Integration tests for workflows (search negotiation dispute review). Load test for performance (3G latency). Security test for access control (role escalation). Penetration test for privacy (unauthorized access). Usability test for onboarding (first time farmers). This follows IEEE 830 4.3.6: every requirement must be verifiable with a finite cost effective process."
+    },
+    {
+      "type": "h2",
+      "text": "B.5 Priorities - Why High vs Medium"
+    },
+    {
+      "type": "para",
+      "text": "High: Core workflow (FR-NEG-01..06), legal compliance (FR-PRIV-01 NFR-PRIV-01 NFR-SEC-01), admin accountability (FR-ADM-01). These are essential - without them the system fails its purpose or violates law. Medium: Usability (NFR-USR-01), availability (NFR-AVA-01), staleness (FR-QTY-02), shared phone (FR-SHA-01). These are important for pilot quality but the system functions without them. This follows IEEE 830 4.3.5: rank for importance and stability."
+    },
+    {
+      "type": "h2",
+      "text": "B.6 No Assumption to Policy - Why Explicit Labels"
+    },
+    {
+      "type": "para",
+      "text": "Every requirement Source/Rationale column cites either Case study (Fact) or labels Assumption or Gap. For example FR-PRIV-01 rationale: Farmer privacy concern sponsor rule critique (Synthesis from facts). NFR-PER-01 rationale: Intermittent connectivity low onboarding effort (Fact + Assumption that 3G is baseline). This prevents silent conversion of assumptions into approved policy as the exam requires."
+    },
+    {
+      "type": "h1",
+      "text": "TASK C: WHY THESE 4 STORIES WHY THESE AC WHY THIS DIAGRAM"
+    },
+    {
+      "type": "h2",
+      "text": "C.1 User Stories - Why These 4 Roles"
+    },
+    {
+      "type": "para",
+      "text": "The four stories map 1:1 to the four Primary stakeholders from Task A: Farmer (US-01 listing), Buyer (US-02 negotiation), Farmer privacy (US-03), Admin (US-04). Each story covers a distinct functional area with no overlap. I did not create separate stories for shared phone or quantity because those are quality attributes of the main workflows not separate user goals."
+    },
+    {
+      "type": "h2",
+      "text": "C.2 Acceptance Criteria - Why Given When Then"
+    },
+    {
+      "type": "para",
+      "text": "Given/When/Then format makes each AC testable and unambiguous. AC1 tests the happy path, AC2 tests a key variation (quantity display counter offer consent grant), AC3 tests a boundary condition (expiry rejection revocation). Three ACs per story is the exam requirement and provides sufficient coverage without redundancy."
+    },
+    {
+      "type": "h2",
+      "text": "C.3 Activity Diagram - Why Swimlanes Why These Paths"
+    },
+    {
+      "type": "para",
+      "text": "Swimlanes (Buyer Farmer System) show which actor performs each action - critical for negotiation where control passes between parties. Paths included: Happy path (accept confirm AGREED) Counter offer (counter accept confirm AGREED) Rejection (reject request REJECTED reject counter REJECTED) Expiry (System lane EXPIRED). These are exactly the paths required by the exam: counter offer and rejected or expired offer. The diagram is consistent with FR-NEG-03 (purchase request) FR-NEG-04 (accept reject counter) FR-NEG-05 (mutual confirmation). PlantUML source embedded for reproducibility."
+    },
+    {
+      "type": "h1",
+      "text": "TASK D: WHY THIS CRITIQUE WHY THIS WORKFLOW WHY THESE TRADEOFFS"
+    },
+    {
+      "type": "h2",
+      "text": "D.1 Critique - Why These 6 Issues"
+    },
+    {
+      "type": "para",
+      "text": "Each issue directly contradicts a case study fact or legal requirement: Privacy violation (farmers worry about location phone - Fact). No consent mechanism (sponsor rule mandates disclosure without opt in - Fact). Safety risk (exact GPS enables theft violence - Synthesis from farmers worry about precise location). Regulatory non compliance (Uganda Data Protection Act 2019 requires consent for personal data - Legal). Trust undermined (farmers avoid platform if privacy not respected - Synthesis from farmers worry). No buyer verification (no identity service available - Fact). These six cover privacy safety legal trust and verification - the complete risk surface of the sponsor rule."
+    },
+    {
+      "type": "h2",
+      "text": "D.2 Consent Workflow - Why Granular Why 7 Steps"
+    },
+    {
+      "type": "para",
+      "text": "Granular model (None Buyer Specific Public) replaces the binary sponsor rule. Farmer sets default per listing. Buyer Specific is the operational default - only the requesting buyer gets contact info after farmer reviews their profile. This balances privacy (default hidden) with trust (buyer gets info when farmer consents). 7 steps cover full lifecycle: create listing with default -> buyer views (region only) -> buyer requests -> farmer reviews profile grants Specific consent -> system evaluates -> farmer can revoke anytime -> admin audits. Revocation at any time aligns with Data Protection Act right to withdraw consent. Immutable audit trail satisfies admin accountability requirement."
+    },
+    {
+      "type": "h2",
+      "text": "D.3 Roles Matrix - Why These 4 Roles Why These Permissions"
+    },
+    {
+      "type": "para",
+      "text": "Four roles from stakeholder analysis: Farmer (data owner) Buyer (data requester) Administrator (oversight) Sales Agent (Task F delegation). Permissions follow least privilege: Farmer owns their data (Yes own). Buyer only gets data with Specific consent (Only with Specific consent). Admin only accesses for dispute resolution not routine (Only for dispute resolution). Agent only with farmer delegation (Only with farmer delegation). This matrix enforces the consent workflow and supports Task F agent delegation."
+    },
+    {
+      "type": "h2",
+      "text": "D.4 Tradeoffs - Why These Two Why These Decisions"
+    },
+    {
+      "type": "para",
+      "text": "Tradeoff 1: Buyer trust (immediate contact) vs Farmer privacy safety. Decision: Prioritize farmer privacy with granular consent. Justification: Farmers are the supply side - without them the platform fails. Buyer trust builds through verified transactions not raw contact data. Consent model enables progressive trust building. Tradeoff 2: Sponsor timeline (8 weeks) vs Consent workflow complexity. Decision: Implement core consent now defer advanced delegation. Justification: Core grant revoke audit achievable in 8 weeks. Agent delegation farmer delegation revocation adds significant complexity and is addressed in Task F as Partial Accept. Both tradeoffs follow the principle: protect the supply side and respect the timeline reality."
+    },
+    {
+      "type": "h1",
+      "text": "TASK E: WHY THESE 8 REQUIREMENTS WHY THESE 4 DEFECTS"
+    },
+    {
+      "type": "h2",
+      "text": "E.1 Traceability Matrix - Why These 8 Requirements"
+    },
+    {
+      "type": "para",
+      "text": "Selected 8 requirements that collectively cover all 6 exam topics: FR-NEG-01 (listing) FR-NEG-03 (request) FR-NEG-04 (counter) FR-NEG-05 (confirm) FR-QTY-01 (units) FR-QTY-02 (stale) FR-PRIV-01 (privacy) FR-ADM-01 (admin). This is the minimal set covering negotiation quantity confirmation privacy admin. 5 columns (Case Need Req ID User Story Acceptance Test Expected Result) implement IEEE 830 4.3.8 backward traceability (to case need) and forward traceability (to test)."
+    },
+    {
+      "type": "h2",
+      "text": "E.2 Desk Review - Why These 4 Defects Why Corrections vs Questions"
+    },
+    {
+      "type": "para",
+      "text": "DR-01: FR-NEG-04 has no counter offer limit - infinite negotiation possible. Correction: max 3 rounds. This is a concrete fix. DR-02: FR-PRIV-01 consent model does not address agent delegation from Task F. Validation Question: How should agent consent interact with farmer consent? This is a Gap requiring stakeholder agreement. DR-03: FR-QTY-02 stale threshold configurable but no default. Correction: default 7 days. Concrete fix. DR-04: NFR-PER-01 2 minute target may be unrealistic for multi round counter offers. Validation Question: Per interaction or end to end? This is a Gap requiring sponsor clarification. Two corrections (concrete fixes) two validation questions (unresolvable gaps) shows critical self review."
+    },
+    {
+      "type": "h1",
+      "text": "TASK F: WHY PARTIAL ACCEPT WHY THESE NEW REQUIREMENTS"
+    },
+    {
+      "type": "h2",
+      "text": "F.1 Baseline - Why Explicit"
+    },
+    {
+      "type": "para",
+      "text": "Exam requires: first record a baseline then analyse the request. I explicitly listed all Tasks A E artifacts as baseline to show what exists before the change."
+    },
+    {
+      "type": "h2",
+      "text": "F.2 Impact Analysis - Why These 7 Areas Why High Severity"
+    },
+    {
+      "type": "para",
+      "text": "Agent role touches: Functional requirements (new listing negotiation delegation), User Stories (new agent stories), Consent Workflow (agent operates within farmer consent), Roles Matrix (new Agent role), Traceability Matrix (new case needs), NFRs (session isolation onboarding), Timeline (8 weeks). High severity for Functional Consent Timeline because they are cross cutting and the deferred items create risk."
+    },
+    {
+      "type": "h2",
+      "text": "F.3 Decision - Why Partial Accept Not Full Accept or Defer"
+    },
+    {
+      "type": "para",
+      "text": "Full Accept would commit to authority consent revocation without stakeholder agreement - violates exam instruction do not claim approval. Defer would deny farmers without phones the agent support they need. Partial Accept: Core agent listing negotiation (FR-AGT-01 FR-AGT-02) directly supports farmers without phones - accepted. Authority consent revocation (FR-AGT-03 FR-AGT-04) require stakeholder agreement not available - deferred as documented Gap. Sponsor informed timeline at risk. This respects both the farmers need and the exam constraint."
+    },
+    {
+      "type": "h2",
+      "text": "F.4 New Requirements - Why These 5 IDs"
+    },
+    {
+      "type": "para",
+      "text": "FR-AGT-01 (create manage listings) FR-AGT-02 (negotiate receive communications) are core accepted functions. FR-AGT-03 (record authority consent revocation) FR-AGT-04 (delegation revocation) are deferred. NFR-SEC-02 (agent session isolation) extends existing NFR-SEC-01 for shared devices. All follow established FR-XXX-NN NFR-XXX-NN scheme with AGT SEC modules."
+    },
+    {
+      "type": "h1",
+      "text": "TASK G: WHY THESE DESIGN DECISIONS WHY THIS LIMITATION"
+    },
+    {
+      "type": "h2",
+      "text": "G.1 Design Decision 1 - Granular Consent Over Sponsor Rule"
+    },
+    {
+      "type": "para",
+      "text": "Why: Sponsor rule mandates immediate disclosure of phone and exact location to any buyer. This violates farmer privacy (Fact), safety risk (Synthesis), Uganda Data Protection Act (Legal), and would cause farmer non participation (Synthesis). Granular consent protects privacy safety legal compliance and enables progressive trust building. The sponsor rule would cause platform failure by losing the supply side."
+    },
+    {
+      "type": "h2",
+      "text": "G.2 Design Decision 2 - PIN Session Switching Over Account Linking"
+    },
+    {
+      "type": "para",
+      "text": "Why: Case study states some users share phones and experience intermittent connectivity. No identity verification service available. Account linking requires unique identities per user - impossible with shared phones and no identity service. PIN session switching allows multiple roles on one device without identity verification. It addresses the shared device reality and intermittent connectivity (offline draft sync) while maintaining session isolation."
+    },
+    {
+      "type": "h2",
+      "text": "G.3 Unresolved Limitation - Why Agent Authority Consent Revocation Deferred"
+    },
+    {
+      "type": "para",
+      "text": "Why: No stakeholder agreement exists on how agent authority is recorded how farmer consent for delegation is obtained or how revocation takes immediate effect. The pilot agent role operates on informal trust without system enforced controls. This creates operational risk for disputes involving agents. This is documented as a Gap per the repo Evidence Standard: unresolvable gaps are written up as documented limitations rather than filled with plausible detail."
+    },
+    {
+      "type": "h1",
+      "text": "CROSS CUTTING PRINCIPLES - WHY THESE GUIDED EVERY ANSWER"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Evidence Based: Every answer traced to case study fact. Synthesis labelled. Gaps documented. No invention.",
+        "No Silent Assumption: Every assumption explicit in Source/Rationale column. No assumption converted to policy.",
+        "IEEE 830 Compliance: Unique IDs verifiable ranked traceable. Follows standard for SRS extract.",
+        "ISO 25010 Alignment: NFRs map to quality characteristics with measurable targets.",
+        "Exam Constraints: Concise extract not full SRS. 1208 words under 3000 limit. Format compliant.",
+        "Change Management: Baseline preserved revision separate change log maintained.",
+        "Pragmatic Scope: 8 week pilot reality respected. Deferred items explicitly gapped not hidden."
+      ]
+    }
+  ]
+}

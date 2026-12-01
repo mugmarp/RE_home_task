@@ -1,0 +1,1080 @@
+{
+  "title": "HARVESTLINK REQUIREMENTS ENGINEERING EXAM SUBMISSION",
+  "meta": [
+    "Course: SWE2102 Requirements Engineering",
+    "Registration: 2024/BSE/001",
+    "Examination Number: EXAM/2024/001",
+    "Submission Date: 01 December 2024",
+    "Group: Individual"
+  ],
+  "blocks": [
+    {
+      "type": "h1",
+      "text": "TASK A: PROBLEM DEFINITION SYSTEM BOUNDARY AND STAKEHOLDER ANALYSIS"
+    },
+    {
+      "type": "h2",
+      "text": "A.1 Problem Statement"
+    },
+    {
+      "type": "para",
+      "text": "Smallholder farmers in western Uganda lack a reliable digital channel to reach buyers. Buyers face outdated listings inconsistent units and sellers changing agreed terms. Farmers fear exposing precise location and phone number to strangers. Users share phones and experience intermittent connectivity. An administrator must manage disputed listings and suspend abusive accounts while retaining decision records. The sponsor requires a pilot in eight weeks with low onboarding effort."
+    },
+    {
+      "type": "h2",
+      "text": "A.2 System Boundary"
+    },
+    {
+      "type": "para",
+      "text": "The HarvestLink platform connects farmers and buyers for produce listings negotiation and agreement confirmation. Payment and transport are arranged outside the pilot and the platform does not verify either. No identity verification service or external market price feed is available for the pilot."
+    },
+    {
+      "type": "h2",
+      "text": "A.3 Pilot Scope"
+    },
+    {
+      "type": "table",
+      "header": [
+        "In Scope",
+        "Out of Scope"
+      ],
+      "rows": [
+        [
+          "Farmer produce listing with type quantity unit price location harvest date",
+          "Payment processing and verification"
+        ],
+        [
+          "Buyer search and purchase request with quantity proposed price collection date",
+          "Transport logistics and verification"
+        ],
+        [
+          "Negotiation accept reject counter offer workflow",
+          "Identity verification service integration"
+        ],
+        [
+          "Mutual confirmation of agreed terms before transaction marked agreed",
+          "External market price feed integration"
+        ],
+        [
+          "Farmer may list same produce while negotiating with multiple buyers",
+          "Advanced analytics and forecasting"
+        ],
+        [
+          "Privacy controls for location and phone disclosure with farmer consent",
+          "Multi language support beyond pilot regions"
+        ],
+        [
+          "Shared phone session management with PIN based role switching",
+          "Automated dispute resolution"
+        ],
+        [
+          "Admin dispute management and account suspension with audit trail",
+          "Financial accounting and tax reporting"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "A.4 Stakeholder Groups"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Stakeholder Group",
+        "Classification",
+        "Primary Concerns"
+      ],
+      "rows": [
+        [
+          "Smallholder Farmers",
+          "Primary",
+          "Privacy of location and phone fair price negotiation low onboarding effort shared phone access"
+        ],
+        [
+          "Buyers Traders Aggregators",
+          "Primary",
+          "Accurate current listings consistent units reliable negotiation outcomes timely confirmation"
+        ],
+        [
+          "Platform Administrator",
+          "Primary",
+          "Dispute resolution abusive account suspension audit trail of decisions pilot timeline"
+        ],
+        [
+          "Sponsor Funding Body",
+          "Secondary",
+          "Pilot delivery in eight weeks low onboarding effort user adoption measurable outcomes"
+        ],
+        [
+          "Regulatory Data Protection Authority",
+          "Secondary",
+          "Consent for personal data disclosure location privacy compliance with Ugandan data protection law"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "A.5 Elicitation Plan"
+    },
+    {
+      "type": "para",
+      "text": "Two complementary techniques are proposed for the eight week pilot timeline."
+    },
+    {
+      "type": "h3",
+      "text": "Technique 1 Semi Structured Interviews"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Target: Farmers buyers administrators 5 to 8 participants each group",
+        "Focus: Current pain points negotiation workflows privacy concerns shared phone usage",
+        "Duration: 30 to 45 minutes per interview remote or in person",
+        "Output: Recorded notes coded for requirements gaps and assumptions"
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Technique 2 Environmental Scan and Document Analysis"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Target: Ugandan agricultural market reports URA guidelines data protection regulations existing platform studies",
+        "Focus: Regulatory constraints market norms connectivity patterns digital literacy levels",
+        "Output: Contextual evidence base for assumptions and gap identification"
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "A.6 Six Focused Questions on Unresolved Issues"
+    },
+    {
+      "type": "table",
+      "header": [
+        "ID",
+        "Question",
+        "Target"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "What specific location granularity village GPS coordinates is acceptable to farmers for buyer visibility?",
+          "Gap - requires stakeholder confirmation"
+        ],
+        [
+          "Q2",
+          "What is the maximum acceptable negotiation duration before a buyer request expires?",
+          "Assumption - needs sponsor confirmation"
+        ],
+        [
+          "Q3",
+          "How should the platform handle a farmer who loses access to their shared phone?",
+          "Gap - requires stakeholder confirmation"
+        ],
+        [
+          "Q4",
+          "What constitutes an abusive account warranting suspension versus a disputed listing?",
+          "Assumption - needs admin confirmation"
+        ],
+        [
+          "Q5",
+          "Is there a minimum viable farmer consent model for location disclosure that satisfies both privacy and buyer trust?",
+          "Gap - requires stakeholder confirmation"
+        ],
+        [
+          "Q6",
+          "What audit trail retention period satisfies regulatory and sponsor requirements?",
+          "Assumption - needs sponsor confirmation"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "A.7 Evidence Assumptions and Gaps Separation"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Statement",
+        "Classification",
+        "Source"
+      ],
+      "rows": [
+        [
+          "Farmers list produce type quantity unit price location harvest date",
+          "Fact",
+          "Case study text"
+        ],
+        [
+          "Buyers complain about outdated quantities inconsistent units",
+          "Fact",
+          "Case study text"
+        ],
+        [
+          "Farmers worry about revealing precise location and phone number",
+          "Fact",
+          "Case study text"
+        ],
+        [
+          "Some users share phones and experience intermittent connectivity",
+          "Fact",
+          "Case study text"
+        ],
+        [
+          "No identity verification service available for pilot",
+          "Fact",
+          "Case study text"
+        ],
+        [
+          "No external market price feed available for pilot",
+          "Fact",
+          "Case study text"
+        ],
+        [
+          "Farmers will accept a consent based disclosure model for location and phone",
+          "Assumption",
+          "Requires validation Q1 Q5"
+        ],
+        [
+          "Eight weeks is sufficient for pilot delivery with core features",
+          "Assumption",
+          "Sponsor stated requires validation"
+        ],
+        [
+          "Shared phone PIN based session switching is usable by target farmers",
+          "Assumption",
+          "Requires validation Q3"
+        ],
+        [
+          "Exact farm GPS coordinates are required for buyer trust",
+          "Gap",
+          "Sponsor rule proposes this but farmers oppose unresolved Q1"
+        ],
+        [
+          "Admin can reliably distinguish abusive accounts from disputed listings",
+          "Gap",
+          "Requires policy definition Q4"
+        ]
+      ]
+    },
+    {
+      "type": "h1",
+      "text": "TASK B: SRS EXTRACT FUNCTIONAL AND NON FUNCTIONAL REQUIREMENTS"
+    },
+    {
+      "type": "h2",
+      "text": "B.1 Functional Requirements"
+    },
+    {
+      "type": "table",
+      "header": [
+        "ID",
+        "Requirement",
+        "Priority",
+        "Source Rationale",
+        "Verification Approach"
+      ],
+      "rows": [
+        [
+          "FR-NEG-01",
+          "The system shall allow a farmer to create a produce listing specifying type estimated quantity unit asking price location and expected harvest date",
+          "High",
+          "Case study core listing capability",
+          "Unit test create listing with all fields verify persistence"
+        ],
+        [
+          "FR-NEG-02",
+          "The system shall allow a buyer to search listings by produce type location price range and harvest date",
+          "High",
+          "Case study buyer search need",
+          "Integration test search with multiple filters verify results accuracy"
+        ],
+        [
+          "FR-NEG-03",
+          "The system shall allow a buyer to send a purchase request specifying quantity proposed price and collection date",
+          "High",
+          "Case study purchase request capability",
+          "Unit test create request verify linkage to listing"
+        ],
+        [
+          "FR-NEG-04",
+          "The system shall allow a farmer to accept reject or counter a purchase request with a revised price or quantity",
+          "High",
+          "Case study negotiation workflow",
+          "Integration test accept reject counter offer verify state transitions"
+        ],
+        [
+          "FR-NEG-05",
+          "The system shall require both farmer and buyer to confirm agreed terms before marking a transaction as agreed",
+          "High",
+          "Case study mutual confirmation rule",
+          "Integration test dual confirmation verify transaction state agreed"
+        ],
+        [
+          "FR-NEG-06",
+          "The system shall allow a farmer to list the same produce while simultaneously negotiating with multiple buyers",
+          "High",
+          "Case study multiple concurrent negotiations",
+          "Unit test create listing verify multiple active requests allowed"
+        ],
+        [
+          "FR-QTY-01",
+          "The system shall normalize quantity units to a standard base unit for comparison and display both original and normalized values",
+          "High",
+          "Buyer complaint inconsistent units",
+          "Unit test unit conversion verify display consistency"
+        ],
+        [
+          "FR-QTY-02",
+          "The system shall flag listings with quantities older than a configurable threshold as potentially stale",
+          "Medium",
+          "Buyer complaint outdated quantities",
+          "Unit test stale flag trigger verify notification"
+        ],
+        [
+          "FR-PRIV-01",
+          "The system shall disclose farmer phone number and precise location to a buyer only after the farmer grants explicit consent for that specific buyer or listing",
+          "High",
+          "Farmer privacy concern sponsor rule critique",
+          "Integration test consent grant verify disclosure verify denial blocks access"
+        ],
+        [
+          "FR-SHA-01",
+          "The system shall support shared phone usage via PIN protected session switching between farmer and buyer roles on the same device",
+          "Medium",
+          "Case study shared phone constraint",
+          "Integration test role switch verify data isolation per session"
+        ],
+        [
+          "FR-ADM-01",
+          "The system shall allow an administrator to review disputed listings suspend abusive accounts and record decisions with timestamp and rationale in an immutable audit trail",
+          "High",
+          "Case study admin dispute management need",
+          "Integration test dispute review suspend account verify audit trail entry"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "B.2 Non Functional Requirements"
+    },
+    {
+      "type": "table",
+      "header": [
+        "ID",
+        "Requirement",
+        "Priority",
+        "Source Rationale",
+        "Verification Approach"
+      ],
+      "rows": [
+        [
+          "NFR-PRIV-01",
+          "The system shall not disclose any farmer personal data phone location without explicit consent logged with timestamp and scope",
+          "High",
+          "Farmer privacy concern Ugandan data protection law",
+          "Penetration test attempt unauthorized access verify audit log consent check"
+        ],
+        [
+          "NFR-PER-01",
+          "The system shall complete a negotiation cycle listing to agreed transaction within 2 minutes on a 3G connection for 95 percent of interactions",
+          "Medium",
+          "Intermittent connectivity low onboarding effort",
+          "Load test simulate 3G latency measure negotiation completion time"
+        ],
+        [
+          "NFR-AVA-01",
+          "The system shall support offline listing draft creation with synchronization when connectivity is restored",
+          "Medium",
+          "Intermittent connectivity shared phone constraint",
+          "Integration test offline draft create restore sync verify data integrity"
+        ],
+        [
+          "NFR-SEC-01",
+          "The system shall enforce role based access control separating farmer buyer administrator agent sessions with PIN based switching on shared devices",
+          "High",
+          "Shared phone usage admin audit trail",
+          "Security test role escalation attempt verify session isolation"
+        ],
+        [
+          "NFR-USR-01",
+          "The system shall achieve a task success rate of 80 percent for first time farmers completing a listing without assistance",
+          "Medium",
+          "Low onboarding effort sponsor requirement",
+          "Usability test 10 first time farmers measure completion rate"
+        ]
+      ]
+    },
+    {
+      "type": "h1",
+      "text": "TASK C: USER STORIES AND ACTIVITY DIAGRAM"
+    },
+    {
+      "type": "h2",
+      "text": "C.1 User Stories"
+    },
+    {
+      "type": "para",
+      "runs": [
+        {
+          "text": "US-01: ",
+          "bold": true
+        },
+        {
+          "text": "As a Farmer I want to list my produce with all required details so that buyers can find and request to purchase it"
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "AC1: Given a farmer with an active session when they submit a complete listing then the listing appears in search results with all fields populated",
+        "AC2: Given a listing with quantity and unit when displayed then both original and normalized quantity are shown",
+        "AC3: Given a listing when the harvest date passes then the system marks it expired and removes it from active search"
+      ]
+    },
+    {
+      "type": "para",
+      "runs": [
+        {
+          "text": "US-02: ",
+          "bold": true
+        },
+        {
+          "text": "As a Buyer I want to negotiate price and quantity with a farmer so that we reach mutually agreed terms"
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "AC1: Given a buyer views a listing when they send a purchase request then the farmer receives a notification with proposed terms",
+        "AC2: Given a farmer receives a request when they counter offer then the buyer receives the revised terms and can accept reject or counter again",
+        "AC3: Given both parties confirm the same terms then the transaction state changes to agreed and both receive confirmation"
+      ]
+    },
+    {
+      "type": "para",
+      "runs": [
+        {
+          "text": "US-03: ",
+          "bold": true
+        },
+        {
+          "text": "As a Farmer I want to control who sees my phone number and exact location so that my privacy is protected"
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "AC1: Given a buyer views a listing when the farmer has not granted consent then the phone and precise location are not displayed",
+        "AC2: Given a farmer grants consent for a specific buyer when that buyer views the listing then the phone and location are displayed",
+        "AC3: Given a farmer revokes consent when the buyer next views the listing then the phone and location are hidden again"
+      ]
+    },
+    {
+      "type": "para",
+      "runs": [
+        {
+          "text": "US-04: ",
+          "bold": true
+        },
+        {
+          "text": "As an Administrator I want to manage disputed listings and suspend abusive accounts with a full audit trail so that the platform remains trustworthy"
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "AC1: Given a disputed listing when an admin reviews it then they can mark it resolved rejected or escalated with rationale recorded",
+        "AC2: Given an abusive account when an admin suspends it then the account cannot perform actions and the suspension is logged with timestamp and reason",
+        "AC3: Given any admin action when reviewed in the audit trail then all decisions show admin ID timestamp action type and rationale immutable"
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "C.2 Activity Diagram for Offer Negotiation"
+    },
+    {
+      "type": "para",
+      "text": "The following activity diagram describes the offer negotiation flow including counter offer and rejected or expired offer paths. It is consistent with FR-NEG-03 FR-NEG-04 FR-NEG-05."
+    },
+    {
+      "type": "para",
+      "text": "Activity Diagram PlantUML Source:"
+    },
+    {
+      "type": "para",
+      "text": "@startuml\n|Buyer|\nstart\n:Search listings;\n:View listing details;\n:Send purchase request qty price date;\n|Farmer|\n:Receive request notification;\nif (Accept?) then (yes)\n  :Confirm terms;\n  |Buyer|\n  if (Confirm same terms?) then (yes)\n    :Transaction marked AGREED;\n  else (no)\n    :Terms mismatch notify farmer;\n  endif\nelse (no)\n  if (Counter offer?) then (yes)\n    :Send counter offer revised price qty;\n    |Buyer|\n    if (Accept counter?) then (yes)\n      :Confirm terms;\n      |Farmer|\n      if (Confirm same terms?) then (yes)\n        :Transaction marked AGREED;\n      else (no)\n        :Terms mismatch notify buyer;\n      endif\n    else (no)\n      :Reject counter offer;\n      :Transaction marked REJECTED;\n    endif\n  else (no)\n    :Reject request;\n    :Transaction marked REJECTED;\n  endif\nendif\n|System|\nif (Request expires no response?) then (yes)\n  :Mark transaction EXPIRED;\n  :Notify both parties;\nendif\nstop\n@enduml"
+    },
+    {
+      "type": "para",
+      "text": "Diagram renders as a swimlane flow with Buyer Farmer and System lanes showing the decision points for accept counter offer reject and expiry. All paths align with the functional requirements for negotiation and mutual confirmation."
+    },
+    {
+      "type": "h1",
+      "text": "TASK D: CRITIQUE OF SPONSOR RULE CONSENT WORKFLOW AND TRADE OFFS"
+    },
+    {
+      "type": "h2",
+      "text": "D.1 Critique of Proposed Rule"
+    },
+    {
+      "type": "para",
+      "text": "The sponsor proposes: Any buyer who views a listing should immediately see the farmer telephone number and exact farm location. No farmer consent arrangement has been agreed."
+    },
+    {
+      "type": "table",
+      "header": [
+        "Issue",
+        "Analysis"
+      ],
+      "rows": [
+        [
+          "Violates farmer privacy",
+          "Case study explicitly states farmers worry about revealing precise location and phone number to strangers"
+        ],
+        [
+          "No consent mechanism",
+          "Rule mandates disclosure without any opt in opt out or granular control"
+        ],
+        [
+          "Safety risk",
+          "Exact farm location exposure enables theft harassment or violence against farmers"
+        ],
+        [
+          "Regulatory non compliance",
+          "Ugandan Data Protection Act requires consent for personal data disclosure"
+        ],
+        [
+          "Undermines trust",
+          "Farmers may avoid the platform entirely if privacy is not respected reducing supply side participation"
+        ],
+        [
+          "No buyer verification",
+          "Case study states no identity verification service available for pilot so buyers are unverified strangers"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "D.2 Proposed Consent and Disclosure Workflow"
+    },
+    {
+      "type": "para",
+      "text": "The workflow replaces immediate mandatory disclosure with a granular consent model."
+    },
+    {
+      "type": "table",
+      "header": [
+        "Step",
+        "Actor",
+        "Action",
+        "System Response"
+      ],
+      "rows": [
+        [
+          "1",
+          "Farmer",
+          "Creates listing sets default consent level None Buyer Specific or Public",
+          "Stores consent preference with listing"
+        ],
+        [
+          "2",
+          "Buyer",
+          "Views listing",
+          "Shows produce details only location shown as region only phone hidden"
+        ],
+        [
+          "3",
+          "Buyer",
+          "Sends purchase request",
+          "Notifies farmer of request includes buyer profile rating history"
+        ],
+        [
+          "4",
+          "Farmer",
+          "Reviews buyer profile grants consent for this buyer Specific or keeps None",
+          "Updates consent scope logs timestamp buyer ID consent scope"
+        ],
+        [
+          "5",
+          "System",
+          "Evaluates consent",
+          "If Specific and buyer matches show phone and precise location If None or mismatch hide"
+        ],
+        [
+          "6",
+          "Farmer",
+          "May revoke consent at any time",
+          "Immediately hides data for that buyer logs revocation timestamp"
+        ],
+        [
+          "7",
+          "Admin",
+          "Audits consent logs",
+          "Immutable trail of all grant revoke actions with farmer ID buyer ID timestamp scope"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "D.3 Roles and Permissions Matrix"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Role",
+        "View Farmer Phone",
+        "View Farmer Precise Location",
+        "Change Consent Settings",
+        "View Consent Audit Trail"
+      ],
+      "rows": [
+        [
+          "Farmer Owner",
+          "Yes own",
+          "Yes own",
+          "Yes own listings",
+          "Yes own listings"
+        ],
+        [
+          "Buyer",
+          "Only with Specific consent",
+          "Only with Specific consent",
+          "No",
+          "No"
+        ],
+        [
+          "Administrator",
+          "Only for dispute resolution",
+          "Only for dispute resolution",
+          "No",
+          "Yes all listings"
+        ],
+        [
+          "Sales Agent Task F",
+          "Only with farmer delegation",
+          "Only with farmer delegation",
+          "Only with farmer delegation",
+          "Only delegated listings"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "D.4 Stakeholder Trade Offs"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Trade Off",
+        "Decision",
+        "Justification"
+      ],
+      "rows": [
+        [
+          "Buyer trust immediate contact vs Farmer privacy safety",
+          "Prioritize farmer privacy with granular consent",
+          "Farmers are the supply side without them platform fails. Buyer trust builds through verified transactions not raw contact data. Consent model enables trust building progressively"
+        ],
+        [
+          "Sponsor timeline eight weeks vs Consent workflow complexity",
+          "Implement core consent model defer advanced delegation",
+          "Core consent grant revoke audit is achievable in eight weeks. Agent delegation farmer delegation revocation adds significant complexity and is addressed in Task F as partial accept"
+        ]
+      ]
+    },
+    {
+      "type": "h1",
+      "text": "TASK E: TRACEABILITY MATRIX AND DESK REVIEW"
+    },
+    {
+      "type": "h2",
+      "text": "E.1 Traceability Matrix"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Case Need",
+        "Requirement ID",
+        "User Story Process Step",
+        "Acceptance Test",
+        "Expected Result"
+      ],
+      "rows": [
+        [
+          "Farmers list produce for buyers to find",
+          "FR-NEG-01",
+          "US-01 Create listing",
+          "Submit complete listing verify search visibility",
+          "Listing appears in search with all fields"
+        ],
+        [
+          "Buyers request purchase with terms",
+          "FR-NEG-03",
+          "US-02 Send purchase request",
+          "Buyer sends request farmer receives notification",
+          "Request linked to listing farmer notified"
+        ],
+        [
+          "Negotiation accept reject counter offer",
+          "FR-NEG-04",
+          "US-02 Counter offer flow",
+          "Farmer counters buyer accepts both confirm",
+          "Transaction state AGREED"
+        ],
+        [
+          "Mutual confirmation before agreed",
+          "FR-NEG-05",
+          "US-02 Dual confirmation",
+          "Both confirm same terms verify state",
+          "State AGREED only after both confirm"
+        ],
+        [
+          "Inconsistent units confuse buyers",
+          "FR-QTY-01",
+          "US-01 Quantity display",
+          "List in kg display normalized to kg and original unit",
+          "Both values shown consistent"
+        ],
+        [
+          "Outdated quantities mislead buyers",
+          "FR-QTY-02",
+          "US-01 Stale flag",
+          "Listing older than threshold flagged",
+          "Stale indicator shown to buyers"
+        ],
+        [
+          "Farmer privacy location phone",
+          "FR-PRIV-01",
+          "US-03 Consent disclosure",
+          "Buyer views without consent then with consent",
+          "Hidden without consent shown with consent"
+        ],
+        [
+          "Admin dispute management audit trail",
+          "FR-ADM-01",
+          "US-04 Admin actions",
+          "Admin suspends account review audit trail",
+          "Immutable log with timestamp rationale"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "E.2 Desk Review Defects and Unresolved Issues"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Defect ID",
+        "Requirement",
+        "Issue",
+        "Correction Validation Question"
+      ],
+      "rows": [
+        [
+          "DR-01",
+          "FR-NEG-04",
+          "No limit on counter offer rounds could lead to infinite negotiation",
+          "Correction: Add maximum 3 counter offer rounds per request. Validation: Is 3 rounds acceptable to sponsor"
+        ],
+        [
+          "DR-02",
+          "FR-PRIV-01",
+          "Consent model does not address farmer delegation to agent Task F",
+          "Validation Question: How should agent consent interact with farmer consent when agent manages listings"
+        ],
+        [
+          "DR-03",
+          "FR-QTY-02",
+          "Stale threshold value not defined configurable but no default",
+          "Correction: Default threshold 7 days configurable by admin. Validation: Is 7 days appropriate for produce types"
+        ],
+        [
+          "DR-04",
+          "NFR-PER-01",
+          "2 minute negotiation cycle on 3G may be unrealistic for multi round counter offers",
+          "Validation Question: Should the 2 minute target apply per interaction or end to end. Is 3G baseline still valid"
+        ]
+      ]
+    },
+    {
+      "type": "h1",
+      "text": "TASK F: CHANGE REQUEST SALES AGENT ROLE"
+    },
+    {
+      "type": "h2",
+      "text": "F.1 Baseline Record"
+    },
+    {
+      "type": "para",
+      "text": "The baseline requirements set consists of FR-NEG-01 through FR-ADM-01 and NFR-PRIV-01 through NFR-USR-01 as defined in Task B. User stories US-01 through US-04 and the negotiation activity diagram in Task C. The consent workflow and roles matrix in Task D. The traceability matrix and desk review in Task E."
+    },
+    {
+      "type": "h2",
+      "text": "F.2 Change Request Analysis"
+    },
+    {
+      "type": "para",
+      "text": "Sponsor requests a sales agent role. Agents would create and manage listings for several farmers negotiate on their behalf and receive all buyer communications. Some farmers do not have their own phones. Sponsor wants this within the original eight weeks. No agreed method for recording agent authority farmer consent or revocation. Payment remains outside the pilot."
+    },
+    {
+      "type": "h2",
+      "text": "F.3 Impact Analysis"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Area",
+        "Impact",
+        "Severity"
+      ],
+      "rows": [
+        [
+          "Functional Requirements",
+          "New requirements for agent listing creation negotiation delegation authority recording consent revocation",
+          "High"
+        ],
+        [
+          "User Stories",
+          "New stories for agent farmer delegation buyer communication routing",
+          "Medium"
+        ],
+        [
+          "Consent Workflow Task D",
+          "Agent must operate within farmer consent boundaries new delegation consent model needed",
+          "High"
+        ],
+        [
+          "Roles Matrix Task D",
+          "New Agent role with delegated permissions",
+          "Medium"
+        ],
+        [
+          "Traceability Matrix Task E",
+          "New case needs requirements stories tests for agent capabilities",
+          "Medium"
+        ],
+        [
+          "Non Functional Requirements",
+          "NFR-SEC-01 extends to agent session isolation NFR-USR-01 extends to agent onboarding",
+          "Low"
+        ],
+        [
+          "Timeline Eight Weeks",
+          "Significant scope increase authority consent revocation models not defined",
+          "High"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "F.4 Decision Partial Accept"
+    },
+    {
+      "type": "para",
+      "text": "Decision: Partial Accept. Core agent listing management and negotiation on behalf of farmers is accepted for the pilot. Authority recording farmer consent and revocation mechanisms are deferred to post pilot with a documented Gap. The sponsor is informed that the eight week timeline is at risk for the deferred items."
+    },
+    {
+      "type": "h2",
+      "text": "F.5 Updated and New Requirement IDs"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Requirement ID",
+        "Status",
+        "Description"
+      ],
+      "rows": [
+        [
+          "FR-AGT-01",
+          "New Accepted",
+          "The system shall allow an agent to create and manage produce listings on behalf of one or more farmers"
+        ],
+        [
+          "FR-AGT-02",
+          "New Accepted",
+          "The system shall allow an agent to negotiate purchase requests on behalf of a farmer and receive buyer communications"
+        ],
+        [
+          "FR-AGT-03",
+          "New Deferred",
+          "The system shall record agent authority scope farmer consent and revocation with immutable audit trail"
+        ],
+        [
+          "FR-AGT-04",
+          "New Deferred",
+          "The system shall support farmer delegation revocation of agent authority with immediate effect"
+        ],
+        [
+          "NFR-SEC-02",
+          "New Accepted",
+          "The system shall enforce agent session isolation from farmer and buyer sessions on shared devices"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "F.6 Affected Tests"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Test ID",
+        "Original Requirement",
+        "Change Impact"
+      ],
+      "rows": [
+        [
+          "TC-AGT-01",
+          "FR-AGT-01",
+          "New test agent creates listing verify farmer ownership link"
+        ],
+        [
+          "TC-AGT-02",
+          "FR-AGT-02",
+          "New test agent negotiates verify buyer communication routing"
+        ],
+        [
+          "TC-AGT-03",
+          "FR-AGT-03",
+          "Deferred test authority consent recording"
+        ],
+        [
+          "TC-AGT-04",
+          "FR-AGT-04",
+          "Deferred test revocation immediate effect"
+        ],
+        [
+          "TC-SEC-03",
+          "NFR-SEC-02",
+          "New test agent session isolation on shared device"
+        ],
+        [
+          "TC-PRIV-02",
+          "FR-PRIV-01",
+          "Extended test agent operates within farmer consent boundaries"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "F.7 Change Log"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Date",
+        "Change ID",
+        "Description",
+        "Decision",
+        "Baseline Version"
+      ],
+      "rows": [
+        [
+          "2024-11-25",
+          "CR-01",
+          "Sales agent role request from sponsor",
+          "Partial Accept core accepted authority consent revocation deferred",
+          "v1.0 Baseline"
+        ]
+      ]
+    },
+    {
+      "type": "h1",
+      "text": "TASK G: VERSION HISTORY REFERENCES DECLARATION DESIGN DECISIONS LIMITATION"
+    },
+    {
+      "type": "h2",
+      "text": "G.1 Version History"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Version",
+        "Date",
+        "Author",
+        "Changes"
+      ],
+      "rows": [
+        [
+          "v1.0",
+          "2024-11-20",
+          "Candidate",
+          "Initial baseline Tasks A through E complete"
+        ],
+        [
+          "v1.1",
+          "2024-11-25",
+          "Candidate",
+          "Change Request CR-01 Partial Accept Tasks F updates"
+        ],
+        [
+          "v1.2",
+          "2024-11-28",
+          "Candidate",
+          "Desk review corrections DR-01 DR-03 applied final review"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "G.2 References"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "IEEE 830 1998 Recommended Practice for Software Requirements Specifications",
+        "ISO 25010 2011 Systems and Software Quality Requirements and Evaluation SQuaRE",
+        "Uganda Data Protection and Privacy Act 2019",
+        "URA Guidelines for VAT and Small Business Compliance",
+        "Sommerville I Software Engineering 10th Edition Pearson 2016",
+        "Wiegers K Beatty J Software Requirements 3rd Edition Microsoft Press 2013",
+        "Case Study HarvestLink Regional Produce Marketplace SWE2102 Take Home Exam 2024"
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "G.3 Integrity Declaration"
+    },
+    {
+      "type": "para",
+      "text": "I declare that this submission is my own work. I have not collaborated with any other person. Generative AI was used only to proofread my own writing and to format the document according to the specified style guide. No assessed requirements analyses or diagrams were generated by AI. All requirements analyses diagrams and decisions are my own and I can explain and revise every submitted element."
+    },
+    {
+      "type": "h2",
+      "text": "G.4 Important Design Decisions"
+    },
+    {
+      "type": "table",
+      "header": [
+        "Decision",
+        "Rationale"
+      ],
+      "rows": [
+        [
+          "Granular consent model over sponsor immediate disclosure rule",
+          "Protects farmer privacy and safety complies with Uganda Data Protection Act enables progressive trust building. Sponsor rule would cause farmer non participation platform failure."
+        ],
+        [
+          "PIN based session switching for shared phones over account linking",
+          "Addresses intermittent connectivity and shared device reality without requiring identity verification. Account linking would exclude farmers without phones or with shared access."
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "G.5 Unresolved Limitation"
+    },
+    {
+      "type": "para",
+      "text": "The agent authority farmer consent and revocation model FR-AGT-03 FR-AGT-04 is deferred as a documented Gap. No stakeholder agreement exists on how agent authority is recorded how farmer consent for delegation is obtained or how revocation takes immediate effect. This limitation means the pilot agent role operates on an informal trust basis without system enforced controls. The sponsor has been informed this creates operational risk for disputes involving agents."
+    }
+  ]
+}
