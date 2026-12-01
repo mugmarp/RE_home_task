@@ -42,17 +42,17 @@
           "Produce listings (type quantity unit price location harvest date) outbound; purchase requests counter offers confirmations inbound"
         ],
         [
-          "Buyers Traders Aggregators",
+          "Buyers",
           "Primary actor",
           "Search queries purchase requests collection dates outbound; listing data counter offers confirmations inbound"
         ],
         [
-          "Platform Administrator",
+          "Administrator",
           "Primary actor",
           "Dispute decisions suspension actions outbound; disputed listings reports audit trails inbound"
         ],
         [
-          "Sponsor Funding Body",
+          "Sponsor",
           "Secondary stakeholder",
           "Pilot requirements timeline funding outbound; progress reports metrics inbound"
         ],
@@ -126,17 +126,17 @@
           "Privacy of location and phone fair price negotiation low onboarding effort shared phone access"
         ],
         [
-          "Buyers Traders Aggregators",
+          "Buyers",
           "Primary",
           "Accurate current listings consistent units reliable negotiation outcomes timely confirmation"
         ],
         [
-          "Platform Administrator",
+          "Administrator",
           "Primary",
           "Dispute resolution abusive account suspension audit trail of decisions pilot timeline"
         ],
         [
-          "Sponsor Funding Body",
+          "Sponsor",
           "Secondary",
           "Pilot delivery in eight weeks low onboarding effort user adoption measurable outcomes"
         ],
