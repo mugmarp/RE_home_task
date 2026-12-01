@@ -189,38 +189,31 @@
       "type": "table",
       "header": [
         "ID",
-        "Question",
         "Target"
       ],
       "rows": [
         [
           "Q1",
-          "At what stage of negotiation should direct contact and location details become visible, and how should farmer consent be recorded?",
           "Sponsor Farmers"
         ],
         [
           "Q2",
-          "When multiple people share a single phone, how do you currently keep track of separate messages or offers, and what session protection step feels easiest without adding onboarding effort?",
           "Farmers Buyers"
         ],
         [
           "Q3",
-          "How do network interruptions typically affect your phone use, and what happens to your entries when connectivity drops mid action?",
           "Farmers Buyers"
         ],
         [
           "Q4",
-          "When a farmer negotiates the same produce with several buyers and confirms one agreement, how should remaining quantities and competing offers be updated?",
           "Farmers Buyers"
         ],
         [
           "Q5",
-          "Which measurement units cause confusion when comparing listings, and under what conditions if any should mutually confirmed terms ever be modified?",
           "Buyers Farmers"
         ],
         [
           "Q6",
-          "Because payment and transport are arranged outside the pilot, which specific listing or conduct disputes fall under your moderation authority, and what details must be retained in your record of decisions?",
           "Administrator"
         ]
       ]
